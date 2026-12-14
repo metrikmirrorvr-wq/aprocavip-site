@@ -1,0 +1,40 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<article>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Localização"><a href="/">Início</a> <span>/</span> <a href="/noticias">Notícias</a><% if (post.category_name) { %> <span>/</span> <a href="/noticias/categoria/<%= post.category_slug %>"><%= post.category_name %></a><% } %></nav>
+      <h1><%= post.title %></h1>
+      <p class="post-meta"><% if (post.category_name) { %><span class="tag"><%= post.category_name %></span><% } %><time datetime="<%= post.published_at %>"><%= H.fmtDate(post.published_at) %></time><% if (post.author) { %> · <%= post.author %><% } %></p>
+      <% if (!post.published) { %><p class="alert">Pré-visualização — este artigo ainda não está publicado.</p><% } %>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <% if (post.cover) { %><img class="page-cover" src="<%= post.cover %>" alt=""><% } %>
+      <div class="prose"><%- post.content %></div>
+      <%- include('../partials/files', { files: post.files }) %>
+      <% if (form) { %>
+      <div class="callout">
+        <div><h2><%= form.name %></h2><% if (form.intro) { %><p><%= form.intro %></p><% } %></div>
+        <a class="btn btn-primary btn-lg" href="/formulario/<%= form.slug %>">Preencher formulário</a>
+      </div>
+      <% } %>
+      <div class="share">
+        <span>Partilhar:</span>
+        <a target="_blank" rel="noopener" data-share="https://www.facebook.com/sharer/sharer.php?u=">Facebook</a>
+        <a target="_blank" rel="noopener" data-share="https://www.linkedin.com/sharing/share-offsite/?url=">LinkedIn</a>
+        <a target="_blank" rel="noopener" data-share="https://wa.me/?text=">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</article>
+<% if (related.length) { %>
+<section class="section news alt">
+  <div class="wrap">
+    <div class="section-head split"><h2>Também em <%= post.category_name %></h2><a class="link-arrow" href="/noticias/categoria/<%= post.category_slug %>">Ver todas</a></div>
+    <div class="post-grid"><% related.forEach(function(p){ %><%- include('../partials/postcard', { p }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('_top', { title: 'Pedido' }) %>
+<div class="page-title split">
+  <div><a class="back" href="/admin/pedidos?form=<%= sub.form_id %>">← Pedidos</a><h1><%= d.nome || 'Pedido' %></h1><p class="muted"><%= sub.form_name %> · recebido a <%= H.fmtDateTime(sub.created_at) %></p></div>
+  <% if (d.email) { %><a class="btn btn-primary" href="mailto:<%= d.email %>?subject=<%= encodeURIComponent('Re: ' + sub.form_name) %>">Responder por email</a><% } %>
+</div>
+<div class="edit-grid">
+  <div class="panel">
+    <dl class="detail">
+      <% fields.forEach(function(f){ const v = d[f.name]; %>
+      <dt><%= f.label %></dt>
+      <dd>
+        <% if (v && typeof v === 'object' && !Array.isArray(v)) { %><a href="/admin/pedidos/<%= sub.id %>/ficheiro/<%= f.name %>">📎 <%= v.original %></a> <small class="muted">(<%= Math.round(v.size/1024) %> KB)</small>
+        <% } else if (Array.isArray(v)) { %><%= v.join(', ') || '—' %>
+        <% } else if (f.type === 'email' && v) { %><a href="mailto:<%= v %>"><%= v %></a>
+        <% } else if (f.type === 'tel' && v) { %><a href="tel:<%= v %>"><%= v %></a>
+        <% } else if (f.type === 'url' && v) { %><a href="<%= /^https?:/.test(v) ? v : 'https://' + v %>" target="_blank" rel="noopener"><%= v %></a>
+        <% } else { %><%- H.nl2br(v || '—') %><% } %>
+      </dd>
+      <% }) %>
+      <% Object.keys(d).filter(k => !fields.some(f => f.name === k)).forEach(function(k){ %><dt><%= k %></dt><dd><%= typeof d[k] === 'object' ? (d[k].original || JSON.stringify(d[k])) : d[k] %></dd><% }) %>
+    </dl>
+  </div>
+  <div class="edit-side">
+    <form class="panel" method="post" action="/admin/pedidos/<%= sub.id %>">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="fld"><label>Estado</label><select name="status"><% Object.entries(STATUS).forEach(([k, l]) => { %><option value="<%= k %>" <%= sub.status === k ? 'selected' : '' %>><%= l %></option><% }) %></select></div>
+      <div class="fld"><label>Notas internas</label><textarea name="notes" rows="6" placeholder="Visível apenas no backoffice"><%= sub.notes || '' %></textarea></div>
+      <button class="btn btn-primary">Guardar</button>
+    </form>
+    <form method="post" action="/admin/pedidos/<%= sub.id %>" class="mt">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-danger btn-sm" name="_action" value="delete" data-confirm="Eliminar este pedido e os ficheiros anexos? Esta ação não pode ser desfeita.">Eliminar pedido</button>
+    </form>
+  </div>
+</div>
+<%- include('_bottom') %>

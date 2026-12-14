@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { title: 'Contactos', kicker: 'Fale connosco', lead: s.topbar_text, crumbs: [['Contactos']] }) %>
+<section class="section">
+  <div class="wrap form-wrap">
+    <div class="form-card">
+      <% if (sent) { %>
+        <div class="success" role="status">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <h2>Mensagem enviada</h2>
+          <p><%= form ? form.success_message : '' %></p>
+        </div>
+      <% } else if (form) { %>
+        <h2>Envie-nos uma mensagem</h2>
+        <% if (form.intro) { %><p class="muted"><%= form.intro %></p><% } %>
+        <%- include('../partials/form', { form, values, errors, back: '/contactos' }) %>
+      <% } %>
+    </div>
+    <aside class="form-aside">
+      <h2>Onde estamos</h2>
+      <ul class="contact-list">
+        <% if (s.address) { %><li><span>Morada</span><%- H.nl2br(s.address) %></li><% } %>
+        <% if (s.phone) { %><li><span>Telefone</span><a href="tel:<%= s.phone.replace(/[^\d+]/g,'') %>"><%= s.phone %></a><% if (s.phone_note) { %><small class="muted">(<%= s.phone_note %>)</small><% } %></li><% } %>
+        <% if (s.email) { %><li><span>Email</span><a href="mailto:<%= s.email %>"><%= s.email %></a></li><% } %>
+        <% if (s.hours) { %><li><span>Horário</span><%- H.nl2br(s.hours) %></li><% } %>
+      </ul>
+      <% if (s.map_embed) { %><iframe class="map" src="<%= s.map_embed %>" loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade"></iframe><% } %>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/footer') %>

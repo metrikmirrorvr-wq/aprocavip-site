@@ -1,0 +1,145 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="kicker"><%= s.hero_kicker %></p>
+      <h1><%= s.hero_title %></h1>
+      <p class="lead"><%= s.hero_text %></p>
+      <div class="hero-actions">
+        <% if (s.hero_cta_label) { %><a class="btn btn-primary btn-lg" href="<%= s.hero_cta_url %>"><%= s.hero_cta_label %></a><% } %>
+        <% if (s.hero_cta2_label) { %><a class="btn btn-ghost btn-lg" href="<%= s.hero_cta2_url %>"><%= s.hero_cta2_label %></a><% } %>
+      </div>
+    </div>
+    <div class="hero-media">
+      <% if (s.hero_image) { %><img src="<%= s.hero_image %>" alt="Vinha" fetchpriority="high"><% } %>
+      <div class="hero-badge"><strong><%= s.stat1_value %></strong><span><%= s.stat1_label %></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section president">
+  <div class="wrap president-in">
+    <div class="president-label">
+      <p class="kicker"><%= s.president_title %></p>
+      <div class="quote-mark" aria-hidden="true">“</div>
+    </div>
+    <div>
+      <blockquote><p><%= s.president_quote %></p></blockquote>
+      <div class="president-foot">
+        <% if (s.president_signature) { %><img src="<%= s.president_signature %>" alt="Assinatura" class="signature"><% } %>
+        <span class="signed"><%= s.president_signed %></span>
+        <a class="link-arrow" href="/sobre">Ler a mensagem completa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section why">
+  <div class="wrap why-in">
+    <div>
+      <p class="kicker"><%= s.why_subtitle %></p>
+      <h2><%= s.why_title %></h2>
+      <p class="lead"><%= s.why_text %></p>
+    </div>
+    <dl class="stats">
+      <% [1,2,3].forEach(function(i){ if (s['stat'+i+'_value']) { %>
+      <div><dt><%= s['stat'+i+'_value'] %></dt><dd><%= s['stat'+i+'_label'] %></dd></div>
+      <% } }) %>
+    </dl>
+  </div>
+</section>
+
+<% if (benefits.length) { %>
+<section class="section benefits" id="vantagens">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="kicker">Vantagens</p>
+      <h2>O que ganha ao ser associado</h2>
+    </div>
+    <div class="benefit-grid">
+      <% benefits.forEach(function(b){ %>
+      <article class="benefit">
+        <% if (b.icon) { %><img src="<%= b.icon %>" alt="" width="56" height="56" loading="lazy"><% } %>
+        <h3><%= b.title %></h3>
+        <% if (b.subtitle) { %><p class="benefit-sub"><%= b.subtitle %></p><% } %>
+        <% if (b.text) { %><p><%= b.text %></p><% } %>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (slides.length) { %>
+<section class="section gallery" aria-label="Imagens">
+  <div class="carousel" data-carousel>
+    <div class="carousel-track">
+      <% slides.forEach(function(sl, i){ %>
+      <figure class="slide <%= i === 0 ? 'is-active' : '' %>">
+        <img src="<%= sl.image %>" alt="<%= sl.title || '' %>" loading="lazy">
+        <% if (sl.text || sl.button_label) { %>
+        <figcaption>
+          <% if (sl.title) { %><h3><%= sl.title %></h3><% } %>
+          <% if (sl.text) { %><p><%= sl.text %></p><% } %>
+          <% if (sl.button_label) { %><a class="btn btn-light" href="<%= sl.button_url %>"><%= sl.button_label %></a><% } %>
+        </figcaption>
+        <% } %>
+      </figure>
+      <% }) %>
+    </div>
+    <% if (slides.length > 1) { %>
+    <button class="carousel-btn prev" aria-label="Imagem anterior">‹</button>
+    <button class="carousel-btn next" aria-label="Imagem seguinte">›</button>
+    <div class="carousel-dots"><% slides.forEach(function(sl, i){ %><button aria-label="Imagem <%= i+1 %>" class="<%= i === 0 ? 'is-active' : '' %>"></button><% }) %></div>
+    <% } %>
+  </div>
+</section>
+<% } %>
+
+<% if (posts.length) { %>
+<section class="section news">
+  <div class="wrap">
+    <div class="section-head split">
+      <div><p class="kicker">Atividades</p><h2>Últimas notícias e avisos</h2></div>
+      <a class="link-arrow" href="/noticias">Ver todas</a>
+    </div>
+    <div class="post-grid"><% posts.forEach(function(p){ %><%- include('../partials/postcard', { p }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<section class="section actions">
+  <div class="wrap">
+    <div class="action-grid">
+      <a class="action" href="/contactos">
+        <span class="action-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <strong>Dúvidas?</strong><span>Entre em contacto connosco</span>
+      </a>
+      <a class="action" href="/formulario/candidatura-portugal-2030">
+        <span class="action-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></svg></span>
+        <strong>Interessado em projetos?</strong><span>Candidate o seu negócio ao Portugal 2030</span>
+      </a>
+      <a class="action action-main" href="/formulario/inscricao-socio">
+        <span class="action-ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg></span>
+        <strong><%= s.cta_title %></strong><span>Registe-se como sócio</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<% [['Com o apoio de', apoios], ['Associados', associados]].forEach(function(g){ if (g[1].length) { %>
+<section class="section logos">
+  <div class="wrap">
+    <h2 class="logos-h"><%= g[0] %></h2>
+    <ul class="logo-grid">
+      <% g[1].forEach(function(l){ %>
+      <li><% if (l.url) { %><a href="<%= l.url %>" target="_blank" rel="noopener"><% } %><img src="<%= l.image %>" alt="<%= l.name %>" loading="lazy"><% if (l.url) { %></a><% } %></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+<% } }) %>
+
+<%- include('../partials/footer') %>

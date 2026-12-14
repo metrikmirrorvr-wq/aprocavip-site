@@ -1,0 +1,44 @@
+<%- include('_top', { title: (isNew ? 'Novo' : 'Editar') + ' ' + r.singular, editor: fields.some(f => f.type === 'richtext') }) %>
+<% const main = fields.filter(f => !f.side); const side = fields.filter(f => f.side); %>
+<div class="page-title split">
+  <div>
+    <a class="back" href="/admin/<%= rKey %>">← <%= r.label %></a>
+    <h1><%= isNew ? 'Adicionar ' + r.singular : (row.title || row.name || row.label || 'Editar') %></h1>
+  </div>
+  <% if (!isNew && r.view) { %><a class="btn" href="<%= r.view(row) %>?preview=1" target="_blank">Ver no site ↗</a><% } %>
+</div>
+<% if (error) { %><div class="flash flash-erro"><%= error %></div><% } %>
+<form method="post" action="/admin/<%= rKey %>/<%= isNew ? 'novo' : row.id %>?_csrf=<%= csrf %>" enctype="multipart/form-data" class="edit-form" data-dirty>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="<%= side.length ? 'edit-grid' : 'edit-single' %>">
+    <div class="panel">
+      <% main.forEach(function(f){ %><%- include('_field', { f, row }) %><% }) %>
+    </div>
+    <% if (side.length) { %>
+    <div class="edit-side">
+      <div class="panel sticky">
+        <div class="save-box">
+          <button class="btn btn-primary" name="_action" value="save">Guardar</button>
+          <button class="btn" name="_action" value="save_close">Guardar e fechar</button>
+        </div>
+        <% let sect = null; side.forEach(function(f){ if (f.section && f.section !== sect) { sect = f.section; %><h3 class="side-sect"><%= sect %></h3><% } %><%- include('_field', { f, row }) %><% }) %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+  <div class="form-foot">
+    <% if (!side.length) { %><div><button class="btn btn-primary" name="_action" value="save">Guardar</button> <button class="btn" name="_action" value="save_close">Guardar e fechar</button></div><% } else { %><span></span><% } %>
+    <% if (!isNew) { %>
+    <div>
+      <% if (rKey !== 'utilizadores') { %><button class="btn" name="_action" value="duplicate" formnovalidate>Duplicar</button><% } %>
+      <button class="btn btn-danger" name="_action" value="delete" formnovalidate data-confirm="Eliminar definitivamente? Esta ação não pode ser desfeita.">Eliminar</button>
+    </div>
+    <% } %>
+  </div>
+</form>
+<datalist id="links-list"><% links.forEach(function(l){ %><option value="<%= l.url %>"><%= l.label %></option><% }) %></datalist>
+<dialog id="library" class="library">
+  <div class="library-head"><strong>Biblioteca de ficheiros</strong><input type="search" placeholder="Pesquisar…" data-lib-search><button type="button" class="icon-btn" data-lib-close>✕</button></div>
+  <div class="library-grid"></div>
+</dialog>
+<%- include('_bottom', { editor: fields.some(f => f.type === 'richtext') }) %>

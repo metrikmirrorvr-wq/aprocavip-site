@@ -1,0 +1,25 @@
+{
+  "name": "aprocavip-site",
+  "version": "1.0.0",
+  "description": "Site da APROCAVIP com backoffice",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-session": "^2.1.1",
+    "ejs": "^7.0.2",
+    "express": "^4.22.3",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.7",
+    "quill": "^2.0.3",
+    "sanitize-html": "^2.18.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "private": true
+}

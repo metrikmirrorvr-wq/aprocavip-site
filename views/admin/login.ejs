@@ -1,0 +1,14 @@
+<%- include('_top', { title: 'Entrar' }) %>
+<div class="auth">
+  <form class="auth-card" method="post" action="/admin/login">
+    <% if (s.logo) { %><img src="<%= s.logo %>" alt="<%= s.site_name %>" class="auth-logo"><% } %>
+    <h1>Entrar no backoffice</h1>
+    <% if (error) { %><div class="flash flash-erro"><%= error %></div><% } %>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Email <input type="email" name="email" value="<%= email %>" required autofocus autocomplete="username"></label>
+    <label>Palavra-passe <input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn btn-primary btn-block">Entrar</button>
+    <p class="muted small"><a href="/">← Voltar ao site</a></p>
+  </form>
+</div>
+<%- include('_bottom') %>

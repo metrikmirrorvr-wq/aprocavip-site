@@ -1,0 +1,30 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { title: form.name, kicker: 'Formulário', lead: '', crumbs: [[form.name]] }) %>
+<section class="section">
+  <div class="wrap form-wrap">
+    <div class="form-card">
+      <% if (sent) { %>
+        <div class="success" role="status">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <h2>Enviado com sucesso</h2>
+          <p><%= form.success_message || 'Obrigado! Recebemos o seu pedido.' %></p>
+          <a class="btn btn-ghost" href="/">Voltar à página inicial</a>
+        </div>
+      <% } else { %>
+        <% if (form.intro) { %><p class="lead"><%= form.intro %></p><% } %>
+        <%- include('../partials/form', { form, values, errors }) %>
+      <% } %>
+    </div>
+    <aside class="form-aside">
+      <h2>Precisa de ajuda?</h2>
+      <p>Fale connosco diretamente.</p>
+      <ul class="contact-list">
+        <% if (s.phone) { %><li><span>Telefone</span><a href="tel:<%= s.phone.replace(/[^\d+]/g,'') %>"><%= s.phone %></a></li><% } %>
+        <% if (s.email) { %><li><span>Email</span><a href="mailto:<%= s.email %>"><%= s.email %></a></li><% } %>
+        <% if (s.address) { %><li><span>Morada</span><%- H.nl2br(s.address) %></li><% } %>
+      </ul>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/footer') %>

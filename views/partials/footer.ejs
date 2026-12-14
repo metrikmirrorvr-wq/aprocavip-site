@@ -1,0 +1,40 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <% if (s.logo_light) { %><img src="<%= s.logo_light %>" alt="<%= s.site_name %>" height="52"><% } else { %><p class="footer-brand"><%= s.site_name %></p><% } %>
+      <p class="muted"><%= s.footer_about %></p>
+      <div class="social">
+        <% [['facebook','Facebook','M14 9h3V5h-3c-2.8 0-4 1.8-4 4v2H8v4h2v8h4v-8h3l1-4h-4V9.5c0-.3.2-.5.5-.5z'],['instagram','Instagram','M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5-9.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM16 2H8a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V8a6 6 0 0 0-6-6zm4 14a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4z'],['linkedin','LinkedIn','M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM2 9h4v12H2zm7 0h4v1.7c.6-1 1.9-2 3.9-2 4 0 4.1 2.7 4.1 6.1V21h-4v-5.5c0-1.4 0-3.1-1.9-3.1S13 13.8 13 15.4V21H9z'],['youtube','YouTube','M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z']].forEach(function(n){ if (s[n[0]]) { %>
+          <a href="<%= s[n[0]] %>" target="_blank" rel="noopener" aria-label="<%= n[1] %>"><svg viewBox="0 0 24 24"><path d="<%= n[2] %>"/></svg></a>
+        <% } }) %>
+      </div>
+    </div>
+    <div>
+      <h2 class="footer-h">Contactos</h2>
+      <ul class="footer-list">
+        <% if (s.address) { %><li><%- H.nl2br(s.address) %></li><% } %>
+        <% if (s.phone) { %><li><a href="tel:<%= s.phone.replace(/[^\d+]/g,'') %>"><%= s.phone %></a><% if (s.phone_note) { %><br><small class="muted">(<%= s.phone_note %>)</small><% } %></li><% } %>
+        <% if (s.email) { %><li><a href="mailto:<%= s.email %>"><%= s.email %></a></li><% } %>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Associação</h2>
+      <ul class="footer-list">
+        <% (locals.footerMenu || []).forEach(function(i){ %><li><a href="<%= i.url %>" <% if (i.new_tab) { %>target="_blank" rel="noopener"<% } %>><%= i.label %></a></li><% }) %>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Junte-se a nós</h2>
+      <p class="muted"><%= s.cta_text %></p>
+      <a class="btn btn-light" href="/formulario/inscricao-socio">Inscrição de sócio</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <%= new Date().getFullYear() %> <%= s.site_name %> – <%= s.site_full_name %></span>
+    <a href="#topo">Voltar ao topo ↑</a>
+  </div>
+</footer>
+<script src="/static/site.js?v=1" defer></script>
+</body>
+</html>

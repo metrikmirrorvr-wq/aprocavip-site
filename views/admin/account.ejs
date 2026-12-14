@@ -1,0 +1,14 @@
+<%- include('_top', { title: 'A minha conta' }) %>
+<div class="page-title"><h1>A minha conta</h1></div>
+<% if (error) { %><div class="flash flash-erro"><%= error %></div><% } %>
+<form class="panel narrow" method="post" action="/admin/conta">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="fld"><label>Nome</label><input name="name" value="<%= user.name %>"></div>
+  <div class="fld"><label>Email</label><input value="<%= user.email %>" disabled></div>
+  <h3 class="mt">Alterar palavra-passe</h3>
+  <div class="fld"><label>Palavra-passe atual</label><input type="password" name="current" autocomplete="current-password"></div>
+  <div class="fld"><label>Nova palavra-passe</label><input type="password" name="password" minlength="8" autocomplete="new-password"></div>
+  <div class="fld"><label>Repetir nova palavra-passe</label><input type="password" name="password2" minlength="8" autocomplete="new-password"></div>
+  <button class="btn btn-primary">Guardar</button>
+</form>
+<%- include('_bottom') %>

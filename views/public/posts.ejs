@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { title: category ? category.name : 'Notícias e atividades', kicker: 'Atividades', lead: category ? category.description : 'Avisos, procedimentos, projetos e atividades da associação.', crumbs: category ? [['Notícias','/noticias'],[category.name]] : [['Notícias']] }) %>
+<section class="section">
+  <div class="wrap">
+    <div class="filters">
+      <nav class="chips" aria-label="Categorias">
+        <a href="/noticias" class="chip <%= !category ? 'is-active' : '' %>">Todas</a>
+        <% categories.forEach(function(c){ %><a href="/noticias/categoria/<%= c.slug %>" class="chip <%= category && category.id === c.id ? 'is-active' : '' %>"><%= c.name %> <small><%= c.n %></small></a><% }) %>
+      </nav>
+      <form class="search" role="search" action="">
+        <label class="sr" for="q">Pesquisar</label>
+        <input id="q" name="q" value="<%= term %>" placeholder="Pesquisar…">
+        <button class="btn btn-primary" type="submit">Pesquisar</button>
+      </form>
+    </div>
+    <% if (posts.length) { %>
+      <div class="post-grid"><% posts.forEach(function(p){ %><%- include('../partials/postcard', { p }) %><% }) %></div>
+      <% if (pages > 1) { %>
+      <nav class="pager" aria-label="Paginação">
+        <% for (let i = 1; i <= pages; i++) { %><a href="?pagina=<%= i %><%= term ? '&q=' + encodeURIComponent(term) : '' %>" class="<%= i === page ? 'is-active' : '' %>"><%= i %></a><% } %>
+      </nav>
+      <% } %>
+    <% } else { %>
+      <div class="empty"><p>Ainda não há publicações <%= term ? 'para esta pesquisa' : 'nesta categoria' %>.</p><a class="btn btn-ghost" href="/noticias">Ver todas as notícias</a></div>
+    <% } %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

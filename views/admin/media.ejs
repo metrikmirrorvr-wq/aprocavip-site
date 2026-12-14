@@ -1,0 +1,29 @@
+<%- include('_top', { title: 'Ficheiros' }) %>
+<div class="page-title"><h1>Ficheiros</h1><p class="muted">Imagens e documentos usados no site. Copie o endereço para usar em qualquer conteúdo.</p></div>
+<form class="dropzone panel" method="post" action="/admin/ficheiros?_csrf=<%= csrf %>" enctype="multipart/form-data" data-dropzone>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <p><strong>Arraste ficheiros para aqui</strong> ou</p>
+  <label class="btn btn-primary">Escolher ficheiros<input type="file" name="files" multiple hidden onchange="this.form.submit()"></label>
+  <p class="muted small">Imagens, PDF, Word, Excel, PowerPoint ou ZIP, até 25 MB cada.</p>
+</form>
+<form class="toolbar" method="get">
+  <select name="tipo" onchange="this.form.submit()"><option value="">Todos os tipos</option><option value="imagens" <%= query.tipo === 'imagens' ? 'selected' : '' %>>Imagens</option><option value="documentos" <%= query.tipo === 'documentos' ? 'selected' : '' %>>Documentos</option></select>
+  <input type="search" name="q" value="<%= query.q || '' %>" placeholder="Pesquisar…"><button class="btn">Pesquisar</button>
+</form>
+<% if (!rows.length) { %><div class="panel empty">Ainda não há ficheiros.</div><% } %>
+<div class="media-grid">
+  <% rows.forEach(function(m){ const url = '/uploads/' + m.filename; const isImg = (m.mime || '').startsWith('image/'); %>
+  <div class="media-item">
+    <a href="<%= url %>" target="_blank" class="media-prev"><% if (isImg) { %><img src="<%= url %>" alt="<%= m.alt || '' %>" loading="lazy"><% } else { %><span class="doc"><%= (m.filename.split('.').pop() || '').toUpperCase() %></span><% } %></a>
+    <div class="media-info">
+      <strong title="<%= m.original %>"><%= m.original %></strong>
+      <small class="muted"><%= Math.max(1, Math.round((m.size || 0)/1024)) %> KB · <%= H.fmtDateTime(m.created_at) %></small>
+      <div class="media-actions">
+        <button type="button" class="btn btn-sm" data-copy="<%= url %>">Copiar endereço</button>
+        <form method="post" action="/admin/ficheiros/<%= m.id %>" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-quiet" name="_action" value="delete" data-confirm="Eliminar este ficheiro? Se estiver a ser usado no site, deixará de aparecer.">Eliminar</button></form>
+      </div>
+    </div>
+  </div>
+  <% }) %>
+</div>
+<%- include('_bottom') %>

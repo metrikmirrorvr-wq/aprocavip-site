@@ -1,0 +1,10 @@
+<% if (locals.user) { %>
+    </div>
+  </div>
+</div>
+<% } %>
+<% if (locals.editor) { %><script src="/vendor/quill/quill.js"></script><% } %>
+<script>window.CSRF = <%- JSON.stringify(locals.csrf || '') %>;</script>
+<script src="/static/admin.js?v=1"></script>
+</body>
+</html>

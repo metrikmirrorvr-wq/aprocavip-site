@@ -1,0 +1,10 @@
+<% if (files && files.length) { %>
+<div class="files">
+  <h2 class="files-h">Documentos</h2>
+  <ul>
+  <% files.forEach(function(f){ const ext = (f.url.split('?')[0].split('.').pop() || '').toUpperCase().slice(0,4); %>
+    <li><a href="<%= f.url %>" target="_blank" rel="noopener"><span class="file-ext"><%= ext.length <= 4 ? ext : 'DOC' %></span><span><%= f.label || 'Documento' %></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg></a></li>
+  <% }) %>
+  </ul>
+</div>
+<% } %>

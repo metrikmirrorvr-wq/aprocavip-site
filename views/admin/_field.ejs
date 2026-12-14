@@ -1,0 +1,53 @@
+<% const v = row[f.name] == null ? '' : row[f.name]; const id = 'fld-' + f.name; %>
+<div class="fld fld-<%= f.type %>">
+<% if (f.type === 'checkbox') { %>
+  <label class="switch"><input type="checkbox" name="<%= f.name %>" value="1" <%= v ? 'checked' : '' %>><span></span> <%= f.label %></label>
+<% } else { %>
+  <label for="<%= id %>"><%= f.label %><% if (f.required) { %> <span class="req">*</span><% } %></label>
+  <% if (f.type === 'textarea') { %>
+    <textarea id="<%= id %>" name="<%= f.name %>" rows="<%= f.rows || 4 %>"><%= v %></textarea>
+  <% } else if (f.type === 'richtext') { %>
+    <div class="rte" data-rte><div class="rte-editor"><%- v %></div><textarea name="<%= f.name %>" hidden><%= v %></textarea></div>
+  <% } else if (f.type === 'select') { %>
+    <select id="<%= id %>" name="<%= f.name %>">
+      <% if (f.empty) { %><option value=""><%= f.empty %></option><% } %>
+      <% f.opts.forEach(function(o){ %><option value="<%= o.value %>" <%= String(v) === String(o.value) ? 'selected' : '' %>><%= o.label %></option><% }) %>
+    </select>
+  <% } else if (f.type === 'image' || f.type === 'file') { %>
+    <div class="imgpick" data-imgpick>
+      <div class="imgpick-prev"><% if (v) { %><img src="<%= v %>" alt=""><% } else { %><span>Sem imagem</span><% } %></div>
+      <input type="hidden" name="<%= f.name %>" value="<%= v %>">
+      <div class="imgpick-actions">
+        <label class="btn btn-sm">Carregar<input type="file" name="<%= f.name %>__file" accept="image/*" hidden></label>
+        <button type="button" class="btn btn-sm" data-library>Biblioteca</button>
+        <button type="button" class="btn btn-sm btn-quiet" data-clear>Remover</button>
+      </div>
+    </div>
+  <% } else if (f.type === 'slug') { %>
+    <div class="prefixed"><span><%= f.prefix %></span><input id="<%= id %>" name="slug" value="<%= row.slug || '' %>" placeholder="gerado automaticamente"></div>
+  <% } else if (f.type === 'link') { %>
+    <input id="<%= id %>" name="<%= f.name %>" value="<%= v %>" list="links-list" autocomplete="off">
+  <% } else if (f.type === 'attachments') { const list = H.parseJSON(v, []); %>
+    <div class="attach" data-attach="<%= f.name %>">
+      <div class="attach-rows">
+        <% list.forEach(function(a){ %>
+        <div class="attach-row"><input name="<%= f.name %>_label" value="<%= a.label %>" placeholder="Nome do documento"><input name="<%= f.name %>_url" value="<%= a.url %>" placeholder="Endereço"><button type="button" class="icon-btn" data-remove title="Remover">✕</button></div>
+        <% }) %>
+      </div>
+      <div class="attach-actions">
+        <label class="btn btn-sm">Carregar documentos<input type="file" name="<%= f.name %>_upload" multiple hidden></label>
+        <button type="button" class="btn btn-sm" data-add>+ Ligação</button>
+        <button type="button" class="btn btn-sm" data-library-doc>Da biblioteca</button>
+        <span class="attach-pending muted small"></span>
+      </div>
+    </div>
+  <% } else if (f.type === 'formfields') { %>
+    <div class="ffb" data-ffb><textarea name="<%= f.name %>" hidden><%= v || '[]' %></textarea><div class="ffb-list"></div><button type="button" class="btn btn-sm" data-ffb-add>+ Adicionar campo</button></div>
+  <% } else if (f.type === 'password') { %>
+    <input id="<%= id %>" type="password" name="password" autocomplete="new-password" minlength="8">
+  <% } else { %>
+    <input id="<%= id %>" type="<%= f.type === 'email' ? 'email' : f.type === 'date' ? 'date' : f.type === 'number' ? 'number' : 'text' %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %> <%= f.main ? 'class=big' : '' %>>
+  <% } %>
+<% } %>
+<% if (f.help) { %><small class="hint"><%= f.help %></small><% } %>
+</div>

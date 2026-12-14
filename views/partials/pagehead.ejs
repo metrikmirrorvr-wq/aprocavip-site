@@ -1,0 +1,8 @@
+<section class="page-head">
+  <div class="wrap">
+    <% if (locals.crumbs) { %><nav class="crumbs" aria-label="Localização"><a href="/">Início</a><% crumbs.forEach(function(c){ %> <span>/</span> <% if (c[1]) { %><a href="<%= c[1] %>"><%= c[0] %></a><% } else { %><span aria-current="page"><%= c[0] %></span><% } %><% }) %></nav><% } %>
+    <% if (locals.kicker) { %><p class="kicker"><%= kicker %></p><% } %>
+    <h1><%= title %></h1>
+    <% if (locals.lead) { %><p class="lead"><%= lead %></p><% } %>
+  </div>
+</section>

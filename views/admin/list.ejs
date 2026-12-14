@@ -1,0 +1,53 @@
+<%- include('_top', { title: r.label }) %>
+<div class="page-title split">
+  <div><h1><%= r.label %></h1><p class="muted"><%= rows.length %> registo(s)<%= r.sortable ? ' · arraste as linhas para mudar a ordem' : '' %></p></div>
+  <a class="btn btn-primary" href="/admin/<%= rKey %>/novo<%= filters.filter(f => query[f.name]).map((f,i) => (i ? '&' : '?') + f.name + '=' + encodeURIComponent(query[f.name])).join('') %>">+ Adicionar <%= r.singular %></a>
+</div>
+<% if (filters.length || r.search) { %>
+<form class="toolbar" method="get">
+  <% filters.forEach(function(f){ %>
+  <select name="<%= f.name %>" onchange="this.form.submit()">
+    <option value=""><%= f.label %>: todos</option>
+    <% f.opts.forEach(function(o){ %><option value="<%= o.value %>" <%= String(query[f.name]) === String(o.value) ? 'selected' : '' %>><%= o.label %></option><% }) %>
+  </select>
+  <% }) %>
+  <% if (r.search) { %><input type="search" name="q" value="<%= query.q || '' %>" placeholder="Pesquisar…"><button class="btn">Pesquisar</button><% } %>
+</form>
+<% } %>
+<div class="panel flush">
+<% if (!rows.length) { %>
+  <div class="empty">Ainda não há registos. <a href="/admin/<%= rKey %>/novo">Adicionar o primeiro</a>.</div>
+<% } else { %>
+<table class="table" <% if (r.sortable) { %>data-sortable="/admin/<%= rKey %>/ordenar"<% } %>>
+  <thead><tr><% if (r.sortable) { %><th class="w1"></th><% } %><% r.columns.forEach(function(c){ %><th><%= c.label %></th><% }) %><th class="w1"></th></tr></thead>
+  <tbody>
+  <% rows.forEach(function(row){ %>
+    <tr data-id="<%= row.id %>" <% if (r.sortable) { %>draggable="true"<% } %>>
+      <% if (r.sortable) { %><td class="handle" title="Arrastar">⋮⋮</td><% } %>
+      <% r.columns.forEach(function(c, ci){ const v = row[c.name]; %>
+      <td class="<%= c.type === 'thumb' ? 'w1' : '' %>">
+        <% if (c.type === 'thumb') { %><% if (v) { %><img class="thumb" src="<%= v %>" alt=""><% } else { %><span class="thumb ph"></span><% } %>
+        <% } else if (c.type === 'status') { %><span class="pill <%= v ? 'pill-on' : 'pill-off' %>"><%= v ? (rKey === 'noticias' && row.published_at > new Date().toISOString().slice(0,10) ? 'Agendado' : 'Ativo') : 'Inativo' %></span>
+        <% } else if (c.type === 'lookup') { %><%= lookups[c.name][v] || '—' %>
+        <% } else if (c.type === 'map') { %><%= c.map[v] || v %>
+        <% } else if (c.type === 'date') { %><%= H.fmtDate(v) %>
+        <% } else if (c.type === 'datetime') { %><%= H.fmtDateTime(v) %>
+        <% } else if (c.type === 'count') { %><% if (c.link) { %><a href="<%= c.link + row.id %>"><%= row['_count_' + c.name] %></a><% } else { %><%= row['_count_' + c.name] %><% } %>
+        <% } else if (c.type === 'path') { %><code>/<%= v %></code>
+        <% } else if (c.type === 'prefix') { %><code><%= c.prefix + v %></code>
+        <% } else if (c.type === 'tree') { %><%= row.parent_id ? '↳ ' : '' %><a href="/admin/<%= rKey %>/<%= row.id %>" class="<%= row.parent_id ? '' : 'strong' %>"><%= v %></a>
+        <% } else if (ci === r.columns.findIndex(x => !['thumb'].includes(x.type))) { %><a class="strong" href="/admin/<%= rKey %>/<%= row.id %>"><%= v || '(sem título)' %></a>
+        <% } else { %><%= v %><% } %>
+      </td>
+      <% }) %>
+      <td class="nowrap actions-cell">
+        <% if (r.view) { %><a class="icon-btn" href="<%= r.view(row) %>" target="_blank" title="Ver no site">↗</a><% } %>
+        <a class="btn btn-sm" href="/admin/<%= rKey %>/<%= row.id %>">Editar</a>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } %>
+</div>
+<%- include('_bottom') %>

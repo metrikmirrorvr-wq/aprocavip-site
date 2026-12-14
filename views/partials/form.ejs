@@ -1,0 +1,43 @@
+<%# Formulário público. Variáveis: form, values, errors, back %>
+<form class="form" method="post" action="/formulario/<%= form.slug %>" enctype="multipart/form-data" novalidate>
+  <% if (locals.back) { %><input type="hidden" name="_back" value="<%= back %>"><% } %>
+  <div class="hp" aria-hidden="true"><label>Não preencher <input name="website_hp" tabindex="-1" autocomplete="off"></label></div>
+  <% if (Object.keys(errors).length) { %><div class="alert alert-error" role="alert">Verifique os campos assinalados.</div><% } %>
+  <div class="form-grid">
+  <% form.fieldList.forEach(function(f){ const v = values[f.name] || ''; const id = 'f-' + f.name; const err = errors[f.name]; const wide = ['textarea','radio','checkbox','file'].includes(f.type); %>
+    <div class="field <%= wide ? 'wide' : '' %> <%= err ? 'has-error' : '' %>">
+      <% if (f.type === 'radio' || f.type === 'checkbox') { %>
+        <fieldset><legend><%= f.label %><% if (f.required) { %> <span class="req" aria-hidden="true">*</span><% } %></legend>
+          <div class="choices">
+          <% (f.options || []).forEach(function(o, i){ const checked = Array.isArray(v) ? v.includes(o) : v === o; %>
+            <label class="choice"><input type="<%= f.type %>" name="<%= f.name %><%= f.type === 'checkbox' ? '[]' : '' %>" value="<%= o %>" <%= checked ? 'checked' : '' %> <%= f.required && f.type==='radio' ? 'required' : '' %>> <span><%= o %></span></label>
+          <% }) %>
+          </div>
+        </fieldset>
+      <% } else { %>
+        <label for="<%= id %>"><%= f.label %><% if (f.required) { %> <span class="req" aria-hidden="true">*</span><% } %></label>
+        <% if (f.type === 'textarea') { %>
+          <textarea id="<%= id %>" name="<%= f.name %>" rows="5" <%= f.required ? 'required' : '' %>><%= v %></textarea>
+        <% } else if (f.type === 'select') { %>
+          <select id="<%= id %>" name="<%= f.name %>" <%= f.required ? 'required' : '' %>>
+            <option value="">Selecione…</option>
+            <% (f.options || []).forEach(function(o){ %><option <%= v === o ? 'selected' : '' %>><%= o %></option><% }) %>
+          </select>
+        <% } else if (f.type === 'file') { %>
+          <input id="<%= id %>" type="file" name="<%= f.name %>" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.zip" <%= f.required ? 'required' : '' %>>
+          <small class="help">PDF, imagem ou documento Office, até 10 MB.</small>
+        <% } else { %>
+          <input id="<%= id %>" type="<%= ['email','tel','url','date','number'].includes(f.type) ? f.type : 'text' %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %> <%= f.type==='email' ? 'autocomplete=email' : f.type==='tel' ? 'autocomplete=tel' : f.name==='nome' ? 'autocomplete=name' : '' %>>
+        <% } %>
+      <% } %>
+      <% if (f.help) { %><small class="help"><%= f.help %></small><% } %>
+      <% if (err) { %><small class="error-msg"><%= err %></small><% } %>
+    </div>
+  <% }) %>
+  </div>
+  <div class="field consent <%= errors._consent ? 'has-error' : '' %>">
+    <label class="choice"><input type="checkbox" name="consent" value="1" required> <span>Li e aceito a <a href="/politica-de-privacidade" target="_blank">Política de Privacidade</a>. <span class="req">*</span></span></label>
+    <% if (errors._consent) { %><small class="error-msg"><%= errors._consent %></small><% } %>
+  </div>
+  <button class="btn btn-primary btn-lg" type="submit"><%= form.submit_label || 'Enviar' %></button>
+</form>

@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { title: page.title, kicker: page.kicker, lead: page.excerpt, crumbs: [[page.title]] }) %>
+<section class="section">
+  <div class="wrap narrow">
+    <% if (page.cover) { %><img class="page-cover" src="<%= page.cover %>" alt=""><% } %>
+    <% if (page.slug === 'estatutos') { %>
+    <details class="toc" open><summary>Índice</summary><ol id="toc-list"></ol></details>
+    <% } %>
+    <div class="prose" <% if (page.slug === 'estatutos') { %>data-toc<% } %>><%- page.content %></div>
+    <%- include('../partials/files', { files: page.files }) %>
+    <% if (page.slug === 'sobre') { %><p class="after"><a class="btn btn-ghost" href="/orgaos-sociais">Conheça os Órgãos Sociais</a> <a class="btn btn-ghost" href="/estatutos">Ler os Estatutos</a></p><% } %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

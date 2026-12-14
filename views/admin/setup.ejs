@@ -1,0 +1,14 @@
+<%- include('_top', { title: 'Configuração inicial' }) %>
+<div class="auth">
+  <form class="auth-card" method="post" action="/admin/setup">
+    <h1>Bem-vindo ao novo site</h1>
+    <p class="muted">Crie a primeira conta de administrador. Depois pode adicionar outros utilizadores no backoffice.</p>
+    <% if (error) { %><div class="flash flash-erro"><%= error %></div><% } %>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Nome <input name="name" required></label>
+    <label>Email <input type="email" name="email" required autocomplete="username"></label>
+    <label>Palavra-passe (mín. 8 caracteres) <input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+    <button class="btn btn-primary btn-block">Criar conta e entrar</button>
+  </form>
+</div>
+<%- include('_bottom') %>

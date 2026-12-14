@@ -1,0 +1,37 @@
+<%- include('_top', { title: 'Pedidos recebidos' }) %>
+<div class="page-title split">
+  <div><h1>Pedidos recebidos</h1><p class="muted">Tudo o que chega pelos formulários do site.</p></div>
+  <% if (query.form) { %><a class="btn" href="/admin/pedidos/exportar.csv?form=<%= query.form %>">Exportar para Excel (CSV)</a><% } %>
+</div>
+<div class="form-tabs">
+  <a href="/admin/pedidos" class="<%= !query.form ? 'active' : '' %>">Todos</a>
+  <% forms.forEach(function(f){ %><a href="/admin/pedidos?form=<%= f.id %>" class="<%= String(query.form) === String(f.id) ? 'active' : '' %>"><%= f.name %> <small><%= f.n %></small><% if (f.novos) { %> <b class="badge"><%= f.novos %></b><% } %></a><% }) %>
+</div>
+<form class="toolbar" method="get">
+  <% if (query.form) { %><input type="hidden" name="form" value="<%= query.form %>"><% } %>
+  <select name="status" onchange="this.form.submit()">
+    <option value="">Estado: todos (exceto arquivados)</option>
+    <% Object.entries(STATUS).forEach(([k, l]) => { %><option value="<%= k %>" <%= query.status === k ? 'selected' : '' %>><%= l %></option><% }) %>
+  </select>
+  <input type="search" name="q" value="<%= query.q || '' %>" placeholder="Pesquisar nome, email, empresa…"><button class="btn">Pesquisar</button>
+</form>
+<div class="panel flush">
+<% if (!rows.length) { %><div class="empty">Sem pedidos para mostrar.</div><% } else { %>
+<table class="table">
+  <thead><tr><th>Estado</th><th>Nome</th><th>Contacto</th><th>Formulário</th><th>Recebido</th><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach(function(x){ %>
+  <tr class="<%= x.status === 'novo' ? 'unread' : '' %>">
+    <td><span class="pill pill-<%= x.status %>"><%= STATUS[x.status] %></span></td>
+    <td><a class="strong" href="/admin/pedidos/<%= x.id %>"><%= x.d.nome || '(sem nome)' %></a><% if (x.d.empresa) { %><br><small class="muted"><%= x.d.empresa %></small><% } %></td>
+    <td><% if (x.d.email) { %><a href="mailto:<%= x.d.email %>"><%= x.d.email %></a><% } %><% if (x.d.telemovel) { %><br><small><%= x.d.telemovel %></small><% } %></td>
+    <td><%= x.form_name %></td>
+    <td class="nowrap"><%= H.fmtDateTime(x.created_at) %></td>
+    <td><a class="btn btn-sm" href="/admin/pedidos/<%= x.id %>">Abrir</a></td>
+  </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } %>
+</div>
+<%- include('_bottom') %>

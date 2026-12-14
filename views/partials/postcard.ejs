@@ -1,0 +1,10 @@
+<article class="card post-card">
+  <a href="/noticias/<%= p.slug %>" class="post-img" tabindex="-1" aria-hidden="true">
+    <% if (p.cover) { %><img src="<%= p.cover %>" alt="" loading="lazy"><% } else { %><span class="post-img-ph"></span><% } %>
+  </a>
+  <div class="post-body">
+    <div class="post-meta"><% if (p.category_name) { %><span class="tag"><%= p.category_name %></span><% } %><time datetime="<%= p.published_at %>"><%= H.fmtDate(p.published_at) %></time></div>
+    <h3><a href="/noticias/<%= p.slug %>"><%= p.title %></a></h3>
+    <% if (p.excerpt) { %><p><%= p.excerpt.length > 150 ? p.excerpt.slice(0,150) + '…' : p.excerpt %></p><% } %>
+  </div>
+</article>

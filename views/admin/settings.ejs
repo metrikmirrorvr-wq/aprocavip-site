@@ -1,0 +1,36 @@
+<%- include('_top', { title: 'Definições do site' }) %>
+<div class="page-title"><h1>Definições do site</h1><p class="muted">Textos, contactos e imagens usados em todo o site.</p></div>
+<nav class="tabs"><% groups.forEach(function(g){ %><a href="?tab=<%= encodeURIComponent(g[0]) %>" class="<%= g[0] === tab ? 'active' : '' %>"><%= g[0] %></a><% }) %></nav>
+<% const g = groups.find(x => x[0] === tab) || groups[0]; %>
+<form class="panel" method="post" action="/admin/definicoes?_csrf=<%= csrf %>" enctype="multipart/form-data" data-dirty>
+  <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="_tab" value="<%= g[0] %>">
+  <div class="settings-grid">
+  <% g[1].forEach(function(f){ const [key, label, type] = f; const v = s[key] || ''; %>
+    <% if (key === 'analytics_code' && user.role !== 'admin') return; %>
+    <div class="fld <%= ['textarea','image','code'].includes(type) ? 'wide' : '' %>">
+      <label for="s-<%= key %>"><%= label %></label>
+      <% if (type === 'textarea' || type === 'code') { %>
+        <textarea id="s-<%= key %>" name="<%= key %>" rows="<%= type === 'code' ? 5 : 3 %>" <%= type === 'code' ? 'class=mono' : '' %>><%= v %></textarea>
+      <% } else if (type === 'image') { %>
+        <div class="imgpick" data-imgpick>
+          <div class="imgpick-prev"><% if (v) { %><img src="<%= v %>" alt=""><% } else { %><span>Sem imagem</span><% } %></div>
+          <input type="hidden" name="<%= key %>" value="<%= v %>">
+          <div class="imgpick-actions">
+            <label class="btn btn-sm">Carregar<input type="file" name="<%= key %>__file" accept="image/*" hidden></label>
+            <button type="button" class="btn btn-sm" data-library>Biblioteca</button>
+            <button type="button" class="btn btn-sm btn-quiet" data-clear>Remover</button>
+          </div>
+        </div>
+      <% } else { %>
+        <input id="s-<%= key %>" name="<%= key %>" value="<%= v %>">
+      <% } %>
+    </div>
+  <% }) %>
+  </div>
+  <div class="form-foot"><button class="btn btn-primary">Guardar alterações</button></div>
+</form>
+<dialog id="library" class="library">
+  <div class="library-head"><strong>Biblioteca de ficheiros</strong><input type="search" placeholder="Pesquisar…" data-lib-search><button type="button" class="icon-btn" data-lib-close>✕</button></div>
+  <div class="library-grid"></div>
+</dialog>
+<%- include('_bottom') %>

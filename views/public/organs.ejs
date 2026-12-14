@@ -1,0 +1,21 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { title: 'Órgãos Sociais', kicker: 'Institucional', lead: organs[0] && organs[0].description ? organs[0].description : '', crumbs: [['Sobre','/sobre'],['Órgãos Sociais']] }) %>
+<section class="section">
+  <div class="wrap">
+    <% organs.forEach(function(o){ %>
+    <div class="organ">
+      <h2><%= o.name %></h2>
+      <ul class="people">
+        <% o.members.forEach(function(m){ const ini = m.name.split(' ').filter(Boolean); %>
+        <li class="person">
+          <% if (m.photo) { %><img src="<%= m.photo %>" alt="<%= m.name %>" loading="lazy"><% } else { %><span class="avatar" aria-hidden="true"><%= (ini[0]||'')[0] %><%= (ini[ini.length-1]||'')[0] %></span><% } %>
+          <div><strong><%= m.name %></strong><span class="role"><%= m.role %></span><% if (m.bio) { %><p><%= m.bio %></p><% } %></div>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+    <% }) %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

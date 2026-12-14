@@ -1,0 +1,8 @@
+<%- include('_top', { title: 'Registo de atividade' }) %>
+<div class="page-title"><h1>Registo de atividade</h1><p class="muted">Últimas 300 alterações feitas no backoffice.</p></div>
+<div class="panel flush">
+<table class="table"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th></tr></thead><tbody>
+<% rows.forEach(function(a){ %><tr><td class="nowrap"><%= H.fmtDateTime(a.created_at) %></td><td><%= a.user %></td><td><%= a.action %> <%= a.entity %> <% if (a.label) { %>«<%= a.label %>»<% } %></td></tr><% }) %>
+</tbody></table>
+</div>
+<%- include('_bottom') %>
