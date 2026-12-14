@@ -243,6 +243,7 @@ const IMG = {
 function migrate() {
   const { getSettings } = require('./db');
   migrateImages();
+  migrateV3();
   const st = getSettings();
   const portrait = a('2e4c4584-30aa-4e76-9777-871b4b04f92c.jpg');
   if (st.president_photo === undefined) {
@@ -280,6 +281,13 @@ function migrateImages() {
     q.run("INSERT INTO menu_items(label,url,location,position,new_tab) VALUES('Livro de Reclamações','https://www.livroreclamacoes.pt/Inicio/','rodape',9,1)");
   }
   setSetting('_v2_images', '1');
+}
+function migrateV3() {
+  const { getSettings } = require('./db');
+  const st = getSettings();
+  if (st._v3) return;
+  if (st.feat1_image === IMG.grapes) setSetting('feat1_image', IMG.heroGrove);
+  setSetting('_v3', '1');
 }
 
 module.exports = { seed, migrate };

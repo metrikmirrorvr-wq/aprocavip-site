@@ -101,7 +101,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .hero-glass dt { font: 700 1.8rem/1 var(--serif); min-width: 92px; }
 .hero-glass dd { margin: 0; color: #f2e6ea; font-size: .92rem; }
 .hero-photo .carousel-btn, .hero-photo .carousel-dots { z-index: 3; }
-.hero-photo .carousel-btn { background: rgba(255,255,255,.2); color: #fff; }
+.hero-photo .carousel-btn { background: rgba(255,255,255,.2); color: #fff; top: auto; bottom: 18px; transform: none; width: 40px; height: 40px; font-size: 1.4rem; }
+.hero-photo .carousel-btn.prev { left: auto; right: 74px; } .hero-photo .carousel-btn.next { right: 24px; }
 .hero-photo .carousel-btn:hover { background: rgba(255,255,255,.35); }
 .why-media { position: relative; }
 .why-media img { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: 24px 24px 24px 100px; box-shadow: var(--shadow); }
