@@ -19,9 +19,9 @@ function seed() {
     phone: '(+351) 927 051 527',
     phone_note: 'chamada para a rede móvel nacional',
     email: '',
-    address: 'Rua Luís José Ribeiro, n.º 11\n5000-000 Vila Real',
+    address: 'Praceta Nossa Senhora da Conceição\n5000-436 Vila Real',
     hours: '',
-    map_embed: 'https://www.google.com/maps?q=Rua+Lu%C3%ADs+Jos%C3%A9+Ribeiro+11+Vila+Real&output=embed',
+    map_embed: 'https://www.google.com/maps?q=Praceta+Nossa+Senhora+da+Concei%C3%A7%C3%A3o+5000-436+Vila+Real&output=embed',
     facebook: '', instagram: '', linkedin: '', youtube: '',
     topbar_text: 'Faça-nos uma visita e conheça, pessoalmente, as mais-valias da rede da APROCAVIP!',
     hero_kicker: 'Seja bem-vindo',
@@ -244,6 +244,7 @@ function migrate() {
   const { getSettings } = require('./db');
   migrateImages();
   migrateV3();
+  migrateV4();
   const st = getSettings();
   const portrait = a('2e4c4584-30aa-4e76-9777-871b4b04f92c.jpg');
   if (st.president_photo === undefined) {
@@ -288,6 +289,14 @@ function migrateV3() {
   if (st._v3) return;
   if (st.feat1_image === IMG.grapes) setSetting('feat1_image', IMG.heroGrove);
   setSetting('_v3', '1');
+}
+// Nova morada (pedido do Manuel, 14/12/2026)
+function migrateV4() {
+  const { getSettings } = require('./db');
+  if (getSettings()._v4) return;
+  setSetting('address', 'Praceta Nossa Senhora da Conceição\n5000-436 Vila Real');
+  setSetting('map_embed', 'https://www.google.com/maps?q=Praceta+Nossa+Senhora+da+Concei%C3%A7%C3%A3o+5000-436+Vila+Real&output=embed');
+  setSetting('_v4', '1');
 }
 
 module.exports = { seed, migrate };
