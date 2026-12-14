@@ -12,10 +12,20 @@
         <% if (s.hero_cta2_label) { %><a class="btn btn-ghost btn-lg" href="<%= s.hero_cta2_url %>"><%= s.hero_cta2_label %></a><% } %>
       </div>
     </div>
+    <% if (s.hero_image) { %>
     <div class="hero-media">
-      <% if (s.hero_image) { %><img src="<%= s.hero_image %>" alt="Vinha" fetchpriority="high"><% } %>
+      <img src="<%= s.hero_image %>" alt="" fetchpriority="high">
       <div class="hero-badge"><strong><%= s.stat1_value %></strong><span><%= s.stat1_label %></span></div>
     </div>
+    <% } else { %>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-card">
+        <svg viewBox="0 0 120 120" class="hero-grapes"><g fill="currentColor" stroke="none"><circle cx="44" cy="44" r="11"/><circle cx="68" cy="44" r="11"/><circle cx="56" cy="62" r="11"/><circle cx="32" cy="62" r="11"/><circle cx="80" cy="62" r="11"/><circle cx="44" cy="80" r="11"/><circle cx="68" cy="80" r="11"/><circle cx="56" cy="98" r="11"/></g><path d="M56 33c0-12 6-20 18-24M60 24c10-6 22-4 30 4-10 6-22 4-30-4z" fill="none" stroke-width="4"/></svg>
+        <% [1,2,3].forEach(function(i){ if (s['stat'+i+'_value']) { %><div class="hero-stat"><strong><%= s['stat'+i+'_value'] %></strong><span><%= s['stat'+i+'_label'] %></span></div><% } }) %>
+      </div>
+      <div class="hero-olive"></div>
+    </div>
+    <% } %>
   </div>
 </section>
 
@@ -23,7 +33,7 @@
   <div class="wrap president-in">
     <div class="president-label">
       <p class="kicker"><%= s.president_title %></p>
-      <div class="quote-mark" aria-hidden="true">“</div>
+      <% if (s.president_photo) { %><img class="president-photo" src="<%= s.president_photo %>" alt="Presidente da Direção"><% } else { %><div class="quote-mark" aria-hidden="true">“</div><% } %>
     </div>
     <div>
       <blockquote><p><%= s.president_quote %></p></blockquote>
@@ -43,11 +53,19 @@
       <h2><%= s.why_title %></h2>
       <p class="lead"><%= s.why_text %></p>
     </div>
+    <% if (s.hero_image) { %>
     <dl class="stats">
       <% [1,2,3].forEach(function(i){ if (s['stat'+i+'_value']) { %>
       <div><dt><%= s['stat'+i+'_value'] %></dt><dd><%= s['stat'+i+'_label'] %></dd></div>
       <% } }) %>
     </dl>
+    <% } else { %>
+    <div class="why-links">
+      <a class="action" href="/orgaos-sociais"><strong>Órgãos Sociais</strong><span>Quem dirige a associação</span></a>
+      <a class="action" href="/estatutos"><strong>Estatutos</strong><span>As regras da associação</span></a>
+      <a class="action" href="/noticias"><strong>Atividades</strong><span>Avisos, projetos e notícias</span></a>
+    </div>
+    <% } %>
   </div>
 </section>
 

@@ -4,10 +4,11 @@ const crypto = require('crypto');
 const express = require('express');
 const cookieSession = require('cookie-session');
 const { UPLOAD_DIR, getSettings, setSetting } = require('./src/db');
-const { seed } = require('./src/seed');
+const { seed, migrate } = require('./src/seed');
 const H = require('./src/helpers');
 
 if (seed()) console.log('Base de dados criada com o conteúdo inicial.');
+migrate();
 
 // Chave das sessões: SESSION_SECRET ou uma chave aleatória guardada na base de dados
 let secret = process.env.SESSION_SECRET || getSettings()._session_secret;

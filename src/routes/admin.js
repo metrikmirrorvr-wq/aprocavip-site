@@ -92,9 +92,9 @@ const SETTINGS = [
   ]],
   ['Página inicial', [
     ['topbar_text', 'Faixa no topo do site'],
-    ['hero_kicker', 'Destaque — pré-título'], ['hero_title', 'Destaque — título'], ['hero_text', 'Destaque — texto', 'textarea'], ['hero_image', 'Destaque — imagem', 'image'],
+    ['hero_kicker', 'Destaque — pré-título'], ['hero_title', 'Destaque — título'], ['hero_text', 'Destaque — texto', 'textarea'], ['hero_image', 'Destaque — imagem (opcional; sem imagem mostra os números)', 'image'],
     ['hero_cta_label', 'Botão 1 — texto'], ['hero_cta_url', 'Botão 1 — ligação'], ['hero_cta2_label', 'Botão 2 — texto'], ['hero_cta2_url', 'Botão 2 — ligação'],
-    ['president_title', 'Mensagem — título'], ['president_quote', 'Mensagem do Presidente (citação)', 'textarea'], ['president_signature', 'Assinatura (imagem)', 'image'], ['president_signed', 'Assinado por'],
+    ['president_title', 'Mensagem — título'], ['president_quote', 'Mensagem do Presidente (citação)', 'textarea'], ['president_photo', 'Fotografia do Presidente', 'image'], ['president_signature', 'Assinatura (imagem)', 'image'], ['president_signed', 'Assinado por'],
     ['why_title', '"Porquê" — título'], ['why_subtitle', '"Porquê" — subtítulo'], ['why_text', '"Porquê" — texto', 'textarea'],
     ['stat1_value', 'Número 1'], ['stat1_label', 'Número 1 — legenda'], ['stat2_value', 'Número 2'], ['stat2_label', 'Número 2 — legenda'], ['stat3_value', 'Número 3'], ['stat3_label', 'Número 3 — legenda'],
     ['cta_title', 'Chamada para sócios — título'], ['cta_text', 'Chamada para sócios — texto', 'textarea'],
@@ -232,7 +232,7 @@ router.post('/importar-imagens', adminOnly, async (req, res) => {
     for (const it of list) if (it.url && it.url.includes('ceodigital')) it.url = await localize(it.url);
     q.run('UPDATE posts SET attachments=? WHERE id=?', JSON.stringify(list), row.id);
   }
-  for (const key of ['logo', 'hero_image', 'president_signature']) { const v = getSettings()[key]; if (v) setSetting(key, await localize(v)); }
+  for (const key of ['logo', 'hero_image', 'president_photo', 'president_signature']) { const v = getSettings()[key]; if (v) setSetting(key, await localize(v)); }
   H.log(req, 'importou', 'imagens', null, `${ok} importadas, ${fail} falharam`);
   flash(req, fail ? 'erro' : 'ok', `${ok} ficheiro(s) copiados para o servidor${fail ? `, ${fail} falharam` : ''}.`);
   res.redirect('/admin');

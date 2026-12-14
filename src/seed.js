@@ -27,7 +27,8 @@ function seed() {
     hero_kicker: 'Seja bem-vindo',
     hero_title: 'Juntos levamos o vinho e o azeite de Portugal mais longe',
     hero_text: 'A APROCAVIP é um espaço de participação empresarial que apoia produtores e comerciantes no mercado interno e na internacionalização.',
-    hero_image: a('2e4c4584-30aa-4e76-9777-871b4b04f92c.jpg'),
+    hero_image: '',
+    president_photo: a('2e4c4584-30aa-4e76-9777-871b4b04f92c.jpg'),
     hero_cta_label: 'Torne-se associado', hero_cta_url: '/formulario/inscricao-socio',
     hero_cta2_label: 'Conheça-nos', hero_cta2_url: '/sobre',
     president_title: 'Mensagem do Presidente',
@@ -224,4 +225,15 @@ function seed() {
   return true;
 }
 
-module.exports = { seed };
+// Ajustes a bases de dados criadas por versões anteriores
+function migrate() {
+  const { getSettings } = require('./db');
+  const st = getSettings();
+  const portrait = a('2e4c4584-30aa-4e76-9777-871b4b04f92c.jpg');
+  if (st.president_photo === undefined) {
+    setSetting('president_photo', st.hero_image === portrait ? portrait : '');
+    if (st.hero_image === portrait) setSetting('hero_image', '');
+  }
+}
+
+module.exports = { seed, migrate };

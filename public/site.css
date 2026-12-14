@@ -72,6 +72,14 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero-media { position: relative; }
 .hero-media img { width: 100%; aspect-ratio: 4/3.4; object-fit: cover; border-radius: 28px 28px 28px 120px; box-shadow: var(--shadow); }
+.hero-art { position: relative; min-height: 420px; display: grid; place-items: center; }
+.hero-art-card { position: relative; z-index: 1; width: min(420px, 100%); background: var(--wine); color: #fff; border-radius: 28px 28px 28px 110px; padding: 40px 40px 44px; box-shadow: var(--shadow); display: grid; gap: 18px; }
+.hero-grapes { width: 74px; height: 74px; color: #e8c98e; stroke: #b9cf7a; }
+.hero-stat { display: flex; align-items: baseline; gap: 14px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 14px; }
+.hero-stat strong { font: 700 2rem/1 var(--serif); min-width: 100px; color: #fff; }
+.hero-stat span { color: #f1d3dc; font-size: .95rem; }
+.hero-olive { position: absolute; width: 260px; height: 260px; border-radius: 50%; background: var(--olive-l); right: -10px; top: -10px; }
+.president-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,.25); }
 .hero-badge { position: absolute; left: -24px; bottom: 28px; background: #fff; border-radius: 16px; padding: 16px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
 .hero-badge strong { font: 700 1.8rem/1 var(--serif); color: var(--wine); }
 .hero-badge span { font-size: .85rem; color: var(--muted); }
@@ -91,6 +99,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .signed { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
 .president .link-arrow { color: #fff; margin-left: auto; }
 .why-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+.why-links { display: grid; gap: 12px; }
+.why-links .action { padding: 20px 24px; }
 .stats { display: grid; gap: 16px; margin: 0; }
 .stats div { display: flex; align-items: baseline; gap: 18px; padding: 22px 26px; background: var(--olive-l); border-radius: var(--radius); }
 .stats dt { font: 700 2.2rem/1 var(--serif); color: var(--olive); min-width: 110px; }
@@ -105,10 +115,10 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .benefit p { font-size: .93rem; color: var(--muted); margin-bottom: .6em; }
 
 .gallery { padding: 0; }
-.carousel { position: relative; height: clamp(240px, 42vw, 520px); overflow: hidden; background: var(--wine-d); }
+.carousel { position: relative; height: clamp(220px, 36vw, 480px); overflow: hidden; background: #f2ede6; }
 .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .8s; }
 .slide.is-active { opacity: 1; }
-.slide img { width: 100%; height: 100%; object-fit: cover; }
+.slide img { width: 100%; height: 100%; object-fit: contain; }
 .slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 8vw 48px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
 .slide figcaption h3 { color: #fff; font-size: 2rem; }
 .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--wine); }
