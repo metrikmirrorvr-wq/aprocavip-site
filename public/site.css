@@ -51,6 +51,9 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .header-in { display: flex; align-items: center; justify-content: space-between; min-height: 84px; gap: 24px; }
 .brand img { height: 60px; width: auto; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+/* o ficheiro do logótipo tem margem transparente à direita: mostrar só o símbolo quando o nome aparece */
+.brand-named { gap: 8px; }
+.brand-named img { width: 74px; object-fit: cover; object-position: left center; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-text strong { font: 700 1.55rem/1 var(--serif); color: var(--wine); letter-spacing: .02em; }
 .brand-text small { font-size: .64rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; margin-top: 5px; line-height: 1.35; }
@@ -348,6 +351,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
   .search input { min-width: 0; flex: 1; }
   .search { width: 100%; }
   .brand img { height: 46px; }
+  .brand-named img { width: 57px; }
   .brand-text strong { font-size: 1.25rem; }
   .topbar-social { display: none; }
   .topbar a { margin-left: 14px; }
