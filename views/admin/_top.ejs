@@ -37,7 +37,7 @@
       <% }) %>
       <p class="side-h">Configuração</p>
       <%- link('/admin/definicoes', 'cog', 'Definições do site') %>
-      <% if (user.role === 'admin') { %><%- link('/admin/atividade', 'clock', 'Registo de atividade') %><% } %>
+      <% if (['admin','supervisor'].includes(user.role)) { %><%- link('/admin/atividade', 'clock', 'Registo de atividade') %><% } %>
     </nav>
   </aside>
   <div class="main">

@@ -32,16 +32,16 @@
       <% if (!s.email) { %><li class="warn">Ainda não há email de contacto visível no site. <a href="/admin/definicoes?tab=Contactos">Adicionar</a></li><% } %>
       <% if (!mail) { %><li class="warn">Os avisos de novos pedidos por email não estão ativos (falta configurar o servidor de email). Os pedidos ficam sempre guardados aqui.</li><% } %>
       <% if (lastPost) { const days = Math.round((Date.now() - new Date(lastPost.published_at)) / 864e5); if (days > 90) { %><li class="warn">A última notícia publicada tem <%= days %> dias. Publicar regularmente mostra que a associação está ativa. <a href="/admin/noticias/novo">Escrever</a></li><% } } %>
-      <% if (external && user.role === 'admin') { %><li class="warn"><%= external %> imagens ainda estão alojadas no site antigo.
+      <% if (external && ['admin','supervisor'].includes(user.role)) { %><li class="warn"><%= external %> imagens ainda estão alojadas no site antigo.
         <form method="post" action="/admin/importar-imagens" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linkbtn">Copiar para este servidor</button></form></li><% } %>
-      <li class="ok">Copie regularmente os dados. <% if (user.role === 'admin') { %><a href="/admin/copia-seguranca">Descarregar cópia de segurança</a><% } %></li>
+      <li class="ok">Copie regularmente os dados. <% if (['admin','supervisor'].includes(user.role)) { %><a href="/admin/copia-seguranca">Descarregar cópia de segurança</a><% } %></li>
     </ul>
   </section>
 </div>
 
 <% if (activity.length) { %>
 <section class="panel">
-  <div class="panel-head"><h2>Atividade recente</h2><% if (user.role === 'admin') { %><a href="/admin/atividade">Ver registo</a><% } %></div>
+  <div class="panel-head"><h2>Atividade recente</h2><% if (['admin','supervisor'].includes(user.role)) { %><a href="/admin/atividade">Ver registo</a><% } %></div>
   <ul class="feed small">
     <% activity.forEach(function(a){ %><li><strong><%= a.user %></strong> <%= a.action %> <%= a.entity %> <% if (a.label) { %>«<%= a.label %>»<% } %><time><%= H.fmtDateTime(a.created_at) %></time></li><% }) %>
   </ul>

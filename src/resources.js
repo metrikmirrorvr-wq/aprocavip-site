@@ -156,12 +156,12 @@ module.exports = {
   utilizadores: {
     table: 'users', label: 'Utilizadores', singular: 'utilizador', icon: 'key', group: 'Sistema', adminOnly: true,
     order: 'name',
-    columns: [{ name: 'name', label: 'Nome' }, { name: 'email', label: 'Email' }, { name: 'role', label: 'Perfil', type: 'map', map: { admin: 'Administrador', editor: 'Editor' } }, { name: 'last_login', label: 'Último acesso', type: 'datetime' }, { name: 'active', label: 'Estado', type: 'status' }],
+    columns: [{ name: 'name', label: 'Nome' }, { name: 'email', label: 'Email' }, { name: 'role', label: 'Perfil', type: 'map', map: { admin: 'Administrador', supervisor: 'Supervisor', editor: 'Editor' } }, { name: 'last_login', label: 'Último acesso', type: 'datetime' }, { name: 'active', label: 'Estado', type: 'status' }],
     fields: [
       { name: 'name', label: 'Nome', type: 'text', required: true },
       { name: 'email', label: 'Email', type: 'email', required: true },
       { name: 'password', label: 'Palavra-passe', type: 'password', help: 'Mínimo 8 caracteres. Deixe vazio para manter a atual.' },
-      { name: 'role', label: 'Perfil', type: 'select', options: () => [{ value: 'editor', label: 'Editor — gere conteúdos e pedidos' }, { value: 'admin', label: 'Administrador — acesso total' }] },
+      { name: 'role', label: 'Perfil', type: 'select', options: () => [{ value: 'editor', label: 'Editor — gere conteúdos e pedidos' }, { value: 'supervisor', label: 'Supervisor — tudo exceto gerir utilizadores' }, { value: 'admin', label: 'Administrador — acesso total' }] },
       { name: 'active', label: 'Ativo', type: 'checkbox', default: 1 },
     ],
   },

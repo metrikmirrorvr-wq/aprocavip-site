@@ -6,7 +6,7 @@
   <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="_tab" value="<%= g[0] %>">
   <div class="settings-grid">
   <% g[1].forEach(function(f){ const [key, label, type] = f; const v = s[key] || ''; %>
-    <% if (key === 'analytics_code' && user.role !== 'admin') return; %>
+    <% if (key === 'analytics_code' && !['admin','supervisor'].includes(user.role)) return; %>
     <div class="fld <%= ['textarea','image','code'].includes(type) ? 'wide' : '' %>">
       <label for="s-<%= key %>"><%= label %></label>
       <% if (type === 'textarea' || type === 'code') { %>

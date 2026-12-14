@@ -57,7 +57,9 @@ router.use((req, res, next) => {
   if (req.method === 'GET') req.session.returnTo = req.originalUrl;
   res.redirect('/admin/login');
 });
+const isManager = (u) => u && (u.role === 'admin' || u.role === 'supervisor');
 const adminOnly = (req, res, next) => (req.user.role === 'admin' ? next() : res.status(403).render('admin/message', { title: 'Sem permissão', text: 'Esta área é reservada a administradores.' }));
+const managerOnly = (req, res, next) => (isManager(req.user) ? next() : res.status(403).render('admin/message', { title: 'Sem permissão', text: 'Esta área é reservada a administradores e supervisores.' }));
 
 // ---------- Painel ----------
 router.get('/', (req, res) => {
@@ -113,7 +115,7 @@ router.post('/definicoes', H.upload.any(), H.csrfAfterUpload, (req, res) => {
   const tab = req.body._tab;
   const group = SETTINGS.find((g) => g[0] === tab) || SETTINGS[0];
   for (const [key, , type] of group[1]) {
-    if (key === 'analytics_code' && req.user.role !== 'admin') continue;
+    if (key === 'analytics_code' && !isManager(req.user)) continue;
     const file = (req.files || []).find((f) => f.fieldname === key + '__file');
     if (type === 'image' && file) setSetting(key, H.registerMedia(file));
     else if (key in req.body) setSetting(key, String(req.body[key]).trim());
@@ -210,7 +212,7 @@ router.post('/ficheiros/:id', (req, res) => {
 });
 
 // Importa para o servidor as imagens que ainda estão alojadas no site antigo (CEODigital)
-router.post('/importar-imagens', adminOnly, async (req, res) => {
+router.post('/importar-imagens', managerOnly, async (req, res) => {
   const targets = [['slides', 'image'], ['benefits', 'icon'], ['logos', 'image'], ['members', 'photo'], ['posts', 'cover'], ['pages', 'cover']];
   const cache = new Map(); let ok = 0; let fail = 0;
   async function localize(url) {
@@ -257,10 +259,10 @@ router.post('/conta', (req, res) => {
   flash(req, 'ok', 'Conta atualizada.');
   res.redirect('/admin/conta');
 });
-router.get('/atividade', adminOnly, (req, res) => res.render('admin/activity', { rows: q.all('SELECT * FROM activity ORDER BY id DESC LIMIT 300') }));
+router.get('/atividade', managerOnly, (req, res) => res.render('admin/activity', { rows: q.all('SELECT * FROM activity ORDER BY id DESC LIMIT 300') }));
 
 // ---------- Cópia de segurança ----------
-router.get('/copia-seguranca', adminOnly, (req, res) => {
+router.get('/copia-seguranca', managerOnly, (req, res) => {
   const dump = {};
   for (const t of ['settings', 'pages', 'categories', 'posts', 'slides', 'benefits', 'logos', 'organs', 'members', 'menu_items', 'forms', 'submissions', 'media']) dump[t] = q.all(`SELECT * FROM ${t}`);
   res.set('Content-Disposition', `attachment; filename="aprocavip-backup-${new Date().toISOString().slice(0, 10)}.json"`);
