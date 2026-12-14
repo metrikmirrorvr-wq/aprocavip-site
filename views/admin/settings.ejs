@@ -6,8 +6,8 @@
   <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="_tab" value="<%= g[0] %>">
   <div class="settings-grid">
   <% g[1].forEach(function(f){ const [key, label, type] = f; const v = s[key] || ''; %>
-    <% if (key === 'analytics_code' && !['admin','supervisor'].includes(user.role)) return; %>
-    <div class="fld <%= ['textarea','image','code'].includes(type) ? 'wide' : '' %>">
+    <% if ((key === 'analytics_code' || type === 'secret') && !['admin','supervisor'].includes(user.role)) return; %>
+    <div class="fld <%= ['textarea','image','code','secret'].includes(type) ? 'wide' : '' %>">
       <label for="s-<%= key %>"><%= label %></label>
       <% if (type === 'textarea' || type === 'code') { %>
         <textarea id="s-<%= key %>" name="<%= key %>" rows="<%= type === 'code' ? 5 : 3 %>" <%= type === 'code' ? 'class=mono' : '' %>><%= v %></textarea>
@@ -21,6 +21,8 @@
             <button type="button" class="btn btn-sm btn-quiet" data-clear>Remover</button>
           </div>
         </div>
+      <% } else if (type === 'secret') { %>
+        <input id="s-<%= key %>" name="<%= key %>" type="password" autocomplete="off" placeholder="<%= v ? 'Chave guardada (••••' + v.slice(-4) + '). Escreva uma nova para substituir, ou - para apagar.' : 'Sem chave' %>">
       <% } else { %>
         <input id="s-<%= key %>" name="<%= key %>" value="<%= v %>">
       <% } %>

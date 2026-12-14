@@ -6,6 +6,7 @@ const multer = require('multer');
 const { q, getSettings, DATA_DIR } = require('../db');
 const { parseJSON, rateLimit, slugify } = require('../helpers');
 const { notifySubmission } = require('../mailer');
+const assistant = require('../assistant');
 
 const router = express.Router();
 const PRIVATE_DIR = path.join(DATA_DIR, 'private');
@@ -148,6 +149,18 @@ router.post('/formulario/:slug', rateLimit(8, 10 * 60 * 1000), privateUpload.any
   const s = getSettings();
   notifySubmission(form, data, form.notify_email || s.notify_email, `${req.protocol}://${req.get('host')}`);
   res.redirect((back || `/formulario/${form.slug}`) + '?enviado=1');
+});
+
+// ---------- Assistente ----------
+router.post('/api/assistente', rateLimit(20, 5 * 60 * 1000), async (req, res) => {
+  if (getSettings().assistant_enabled === '0') return res.status(404).json({ erro: 'O assistente está desligado.' });
+  const raw = Array.isArray(req.body && req.body.mensagens) ? req.body.mensagens : [];
+  const msgs = raw.slice(-12)
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    .map((m) => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? 500 : 3000) }));
+  while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+  if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return res.status(400).json({ erro: 'Escreva uma pergunta.' });
+  res.json({ texto: await assistant.answer(msgs) });
 });
 
 router.get('/sitemap.xml', (req, res) => {

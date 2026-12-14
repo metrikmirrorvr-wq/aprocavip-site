@@ -109,13 +109,22 @@ const SETTINGS = [
     ['cookie_text', 'Aviso de cookies', 'textarea'], ['analytics_code', 'Código de estatísticas (ex.: Google Analytics)', 'code'],
   ]],
   ['Notificações', [['notify_email', 'Email que recebe os pedidos dos formulários']]],
+  ['Assistente', [
+    ['assistant_enabled', 'Mostrar o assistente no site (1 = sim, 0 = não)'], ['assistant_title', 'Título'], ['assistant_subtitle', 'Subtítulo'],
+    ['assistant_button', 'Texto do botão'], ['assistant_welcome', 'Mensagem de boas-vindas', 'textarea'],
+    ['assistant_suggestions', 'Perguntas sugeridas (uma por linha)', 'textarea'], ['assistant_note', 'Nota por baixo da caixa de pergunta'],
+    ['assistant_instructions', 'Indicações para o assistente (tom, o que deve ou não responder)', 'textarea'],
+    ['assistant_knowledge', 'Informação extra que o assistente pode usar (perguntas frequentes, quotas, prazos…)', 'textarea'],
+    ['assistant_api_key', 'Chave da API da Anthropic (para respostas com IA; sem chave responde com pesquisa no site)', 'secret'],
+  ]],
 ];
 router.get('/definicoes', (req, res) => res.render('admin/settings', { groups: SETTINGS, tab: req.query.tab || SETTINGS[0][0] }));
 router.post('/definicoes', H.upload.any(), H.csrfAfterUpload, (req, res) => {
   const tab = req.body._tab;
   const group = SETTINGS.find((g) => g[0] === tab) || SETTINGS[0];
   for (const [key, , type] of group[1]) {
-    if (key === 'analytics_code' && !isManager(req.user)) continue;
+    if ((key === 'analytics_code' || type === 'secret') && !isManager(req.user)) continue;
+    if (type === 'secret') { const v = String(req.body[key] || '').trim(); if (v === '-') setSetting(key, ''); else if (v) setSetting(key, v); continue; }
     const file = (req.files || []).find((f) => f.fieldname === key + '__file');
     if (type === 'image' && file) setSetting(key, H.registerMedia(file));
     else if (key in req.body) setSetting(key, String(req.body[key]).trim());

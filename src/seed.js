@@ -246,6 +246,7 @@ function migrate() {
   migrateV3();
   migrateV4();
   migrateV5();
+  migrateV6();
   const st = getSettings();
   const portrait = a('2e4c4584-30aa-4e76-9777-871b4b04f92c.jpg');
   if (st.president_photo === undefined) {
@@ -306,6 +307,23 @@ function migrateV5() {
   if (st.header_show_name === undefined) setSetting('header_show_name', '1');
   if (st.header_subtitle === undefined) setSetting('header_subtitle', 'Associação de Produtores e\nComerciantes de Vinho e Azeite');
   setSetting('_v5', '1');
+}
+
+function migrateV6() {
+  const { getSettings } = require('./db');
+  const st = getSettings();
+  if (st._v6) return;
+  const def = {
+    assistant_enabled: '1',
+    assistant_title: 'Assistente APROCAVIP',
+    assistant_subtitle: 'Sócios, vantagens, notícias e contactos',
+    assistant_button: 'Perguntar',
+    assistant_welcome: 'Olá! Pergunte o que precisar sobre a APROCAVIP: como ser sócio, vantagens, formação, projetos ou contactos.',
+    assistant_suggestions: 'Como me torno sócio?\nQuais são as vantagens de ser sócio?\nQuem faz parte da direção?\nOnde fica a sede e qual é o contacto?',
+    assistant_note: 'Respostas automáticas com a informação do site. Confirme os detalhes com a associação.',
+  };
+  for (const [k, v] of Object.entries(def)) if (st[k] === undefined) setSetting(k, v);
+  setSetting('_v6', '1');
 }
 
 module.exports = { seed, migrate };
