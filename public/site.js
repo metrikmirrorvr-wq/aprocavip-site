@@ -21,6 +21,7 @@ document.querySelectorAll('[data-carousel]').forEach((c) => {
     slides[i].classList.add('is-active'); dots[i]?.classList.add('is-active');
   };
   const auto = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(i + 1), 6000); };
+  if (!c.querySelector('.prev')) return auto();
   c.querySelector('.prev').onclick = () => { go(i - 1); auto(); };
   c.querySelector('.next').onclick = () => { go(i + 1); auto(); };
   dots.forEach((d, n) => { d.onclick = () => { go(n); auto(); }; });

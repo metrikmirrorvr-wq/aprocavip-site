@@ -76,11 +76,13 @@ module.exports = {
     ],
   },
   banners: {
-    table: 'slides', label: 'Banners', singular: 'banner', icon: 'image', group: 'Página inicial',
-    sortable: true,
-    columns: [{ name: 'image', label: '', type: 'thumb' }, { name: 'title', label: 'Título' }, { name: 'active', label: 'Estado', type: 'status' }],
+    table: 'slides', label: 'Imagens e banners', singular: 'imagem', icon: 'image', group: 'Página inicial',
+    sortable: true, order: 'place DESC, position',
+    filters: [{ name: 'place', label: 'Onde', options: () => [{ value: 'topo', label: 'Destaque no topo (fotos a passar)' }, { value: 'galeria', label: 'Banners a meio da página' }] }],
+    columns: [{ name: 'image', label: '', type: 'thumb' }, { name: 'title', label: 'Título' }, { name: 'place', label: 'Onde', type: 'map', map: { topo: 'Destaque no topo', galeria: 'Banners' } }, { name: 'active', label: 'Estado', type: 'status' }],
     fields: [
-      { name: 'image', label: 'Imagem', type: 'image', required: true, help: 'Recomendado: 1600×600 px.' },
+      { name: 'image', label: 'Imagem', type: 'image', required: true, help: 'Topo: fotografia larga, 1900×1000 px. Banners: 1600×600 px.' },
+      { name: 'place', label: 'Onde aparece', type: 'select', options: () => [{ value: 'topo', label: 'Destaque no topo (fotos a passar)' }, { value: 'galeria', label: 'Banners a meio da página' }] },
       { name: 'title', label: 'Título', type: 'text' },
       { name: 'text', label: 'Texto', type: 'textarea', rows: 2 },
       { name: 'button_label', label: 'Texto do botão', type: 'text' },

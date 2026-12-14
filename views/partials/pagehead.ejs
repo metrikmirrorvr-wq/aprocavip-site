@@ -1,4 +1,4 @@
-<section class="page-head">
+<section class="page-head <%= s.page_head_image ? 'has-img' : '' %>" <% if (s.page_head_image) { %>style="--bg:url('<%= s.page_head_image %>')"<% } %>>
   <div class="wrap">
     <% if (locals.crumbs) { %><nav class="crumbs" aria-label="Localização"><a href="/">Início</a><% crumbs.forEach(function(c){ %> <span>/</span> <% if (c[1]) { %><a href="<%= c[1] %>"><%= c[0] %></a><% } else { %><span aria-current="page"><%= c[0] %></span><% } %><% }) %></nav><% } %>
     <% if (locals.kicker) { %><p class="kicker"><%= kicker %></p><% } %>

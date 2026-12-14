@@ -33,6 +33,7 @@ router.use((req, res, next) => {
   res.locals.menu = menuTree('principal');
   res.locals.footerMenu = menuTree('rodape');
   res.locals.path = req.path;
+  res.locals.loggedIn = !!(req.session && req.session.userId);
   res.locals.meta = {};
   next();
 });
@@ -51,7 +52,8 @@ const postSelect = `SELECT p.*, c.name AS category_name, c.slug AS category_slug
 
 router.get('/', (req, res) => {
   res.render('public/home', {
-    slides: q.all('SELECT * FROM slides WHERE active=1 ORDER BY position'),
+    slides: q.all("SELECT * FROM slides WHERE active=1 AND COALESCE(place,'galeria')='galeria' ORDER BY position"),
+    heroSlides: q.all("SELECT * FROM slides WHERE active=1 AND place='topo' ORDER BY position"),
     benefits: q.all('SELECT * FROM benefits WHERE active=1 ORDER BY position'),
     apoios: q.all("SELECT * FROM logos WHERE active=1 AND grp='apoios' ORDER BY position"),
     associados: q.all("SELECT * FROM logos WHERE active=1 AND grp='associados' ORDER BY position"),

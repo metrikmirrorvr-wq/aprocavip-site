@@ -30,11 +30,17 @@
       <a class="btn btn-light" href="/formulario/inscricao-socio">Inscrição de sócio</a>
     </div>
   </div>
+  <% if (s.funding_image || s.complaints_url) { %>
+  <div class="wrap footer-funding">
+    <% if (s.funding_image) { %><img src="<%= s.funding_image %>" alt="Cofinanciado por COMPETE 2020, Portugal 2020 e União Europeia – Fundo Social Europeu" loading="lazy"><% } %>
+    <% if (s.complaints_url) { %><a class="complaints" href="<%= s.complaints_url %>" target="_blank" rel="noopener">Livro de Reclamações</a><% } %>
+  </div>
+  <% } %>
   <div class="wrap footer-bottom">
     <span>© <%= new Date().getFullYear() %> <%= s.site_name %> – <%= s.site_full_name %></span>
     <a href="#topo">Voltar ao topo ↑</a>
   </div>
 </footer>
-<script src="/static/site.js?v=2" defer></script>
+<script src="/static/site.js?v=3" defer></script>
 </body>
 </html>

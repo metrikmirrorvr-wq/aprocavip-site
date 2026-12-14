@@ -62,6 +62,10 @@ CREATE TABLE IF NOT EXISTS activity (
   created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 `);
 
+// Migrações de colunas
+const cols = (t) => db.prepare(`PRAGMA table_info(${t})`).all().map((c) => c.name);
+if (!cols('slides').includes('place')) db.exec("ALTER TABLE slides ADD COLUMN place TEXT DEFAULT 'galeria'");
+
 const q = {
   all: (sql, ...p) => db.prepare(sql).all(...p),
   get: (sql, ...p) => db.prepare(sql).get(...p),

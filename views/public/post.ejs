@@ -1,7 +1,7 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 <article>
-  <section class="page-head">
+  <section class="page-head <%= s.page_head_image ? 'has-img' : '' %>" <% if (s.page_head_image) { %>style="--bg:url('<%= s.page_head_image %>')"<% } %>>
     <div class="wrap narrow">
       <nav class="crumbs" aria-label="Localização"><a href="/">Início</a> <span>/</span> <a href="/noticias">Notícias</a><% if (post.category_name) { %> <span>/</span> <a href="/noticias/categoria/<%= post.category_slug %>"><%= post.category_name %></a><% } %></nav>
       <h1><%= post.title %></h1>

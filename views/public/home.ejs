@@ -1,6 +1,30 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
+<% if (heroSlides.length) { %>
+<section class="hero-photo" data-carousel>
+  <% heroSlides.forEach(function(h, i){ %><div class="slide hero-bg <%= i === 0 ? 'is-active' : '' %>" style="background-image:url('<%= h.image %>')" role="img" aria-label="<%= h.title || '' %>"></div><% }) %>
+  <div class="wrap hero-photo-in">
+    <div class="hero-text">
+      <p class="kicker"><%= s.hero_kicker %></p>
+      <h1><%= s.hero_title %></h1>
+      <p class="lead"><%= s.hero_text %></p>
+      <div class="hero-actions">
+        <% if (s.hero_cta_label) { %><a class="btn btn-primary btn-lg" href="<%= s.hero_cta_url %>"><%= s.hero_cta_label %></a><% } %>
+        <% if (s.hero_cta2_label) { %><a class="btn btn-outline-light btn-lg" href="<%= s.hero_cta2_url %>"><%= s.hero_cta2_label %></a><% } %>
+      </div>
+    </div>
+    <dl class="hero-glass">
+      <% [1,2,3].forEach(function(i){ if (s['stat'+i+'_value']) { %><div><dt><%= s['stat'+i+'_value'] %></dt><dd><%= s['stat'+i+'_label'] %></dd></div><% } }) %>
+    </dl>
+  </div>
+  <% if (heroSlides.length > 1) { %>
+  <button class="carousel-btn prev" aria-label="Imagem anterior">‹</button>
+  <button class="carousel-btn next" aria-label="Imagem seguinte">›</button>
+  <div class="carousel-dots"><% heroSlides.forEach(function(h, i){ %><button aria-label="Imagem <%= i+1 %>" class="<%= i === 0 ? 'is-active' : '' %>"></button><% }) %></div>
+  <% } %>
+</section>
+<% } else { %>
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-text">
@@ -28,6 +52,7 @@
     <% } %>
   </div>
 </section>
+<% } %>
 
 <section class="section president">
   <div class="wrap president-in">
@@ -53,7 +78,9 @@
       <h2><%= s.why_title %></h2>
       <p class="lead"><%= s.why_text %></p>
     </div>
-    <% if (s.hero_image) { %>
+    <% if (s.why_image) { %>
+    <div class="why-media"><img src="<%= s.why_image %>" alt="" loading="lazy"><div class="why-badge"><strong><%= s.stat1_value %></strong><span><%= s.stat1_label %></span></div></div>
+    <% } else if (s.hero_image) { %>
     <dl class="stats">
       <% [1,2,3].forEach(function(i){ if (s['stat'+i+'_value']) { %>
       <div><dt><%= s['stat'+i+'_value'] %></dt><dd><%= s['stat'+i+'_label'] %></dd></div>
@@ -116,6 +143,22 @@
 </section>
 <% } %>
 
+<% if (s.feat1_title || s.feat2_title) { %>
+<section class="section features">
+  <div class="wrap feature-grid">
+    <% [1,2].forEach(function(i){ if (s['feat'+i+'_title']) { %>
+    <a class="feature" href="<%= s['feat'+i+'_url'] || '#' %>" <% if (s['feat'+i+'_image']) { %>style="--bg:url('<%= s['feat'+i+'_image'] %>')"<% } %>>
+      <div class="feature-in">
+        <h2><%= s['feat'+i+'_title'] %></h2>
+        <p><%= s['feat'+i+'_text'] %></p>
+        <% if (s['feat'+i+'_label']) { %><span class="btn btn-light"><%= s['feat'+i+'_label'] %></span><% } %>
+      </div>
+    </a>
+    <% } }) %>
+  </div>
+</section>
+<% } %>
+
 <% if (posts.length) { %>
 <section class="section news">
   <div class="wrap">
@@ -127,6 +170,17 @@
   </div>
 </section>
 <% } %>
+
+<section class="cta-band" <% if (s.cta_image) { %>style="--bg:url('<%= s.cta_image %>')"<% } %>>
+  <div class="wrap cta-in">
+    <div>
+      <p class="kicker">Registe-se como sócio</p>
+      <h2><%= s.cta_title %></h2>
+      <p><%= s.cta_text %></p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="/formulario/inscricao-socio">Fazer inscrição</a>
+  </div>
+</section>
 
 <section class="section actions">
   <div class="wrap">

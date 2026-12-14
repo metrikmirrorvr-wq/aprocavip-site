@@ -72,7 +72,8 @@ router.get('/', (req, res) => {
   const subs = q.all('SELECT s.*, f.name form_name FROM submissions s JOIN forms f ON f.id=s.form_id ORDER BY s.id DESC LIMIT 6');
   subs.forEach((x) => { x.d = H.parseJSON(x.data, {}); });
   const lastPost = q.get('SELECT title, published_at FROM posts WHERE published=1 ORDER BY published_at DESC LIMIT 1');
-  const external = q.get("SELECT (SELECT COUNT(*) FROM slides WHERE image LIKE 'http%') + (SELECT COUNT(*) FROM benefits WHERE icon LIKE 'http%') + (SELECT COUNT(*) FROM logos WHERE image LIKE 'http%') + (SELECT COUNT(*) FROM posts WHERE cover LIKE 'http%') n").n;
+  const external = q.get("SELECT (SELECT COUNT(*) FROM slides WHERE image LIKE 'http%') + (SELECT COUNT(*) FROM benefits WHERE icon LIKE 'http%') + (SELECT COUNT(*) FROM logos WHERE image LIKE 'http%') + (SELECT COUNT(*) FROM posts WHERE cover LIKE 'http%') n").n
+    + Object.values(getSettings()).filter((v) => /^https?:\/\/.*\.(jpe?g|png|gif|webp)(\?|$)/i.test(v || '')).length;
   res.render('admin/dashboard', {
     counts, subs, lastPost, external, mail: mailEnabled(),
     activity: q.all('SELECT * FROM activity ORDER BY id DESC LIMIT 8'),
@@ -95,12 +96,15 @@ const SETTINGS = [
     ['hero_kicker', 'Destaque — pré-título'], ['hero_title', 'Destaque — título'], ['hero_text', 'Destaque — texto', 'textarea'], ['hero_image', 'Destaque — imagem (opcional; sem imagem mostra os números)', 'image'],
     ['hero_cta_label', 'Botão 1 — texto'], ['hero_cta_url', 'Botão 1 — ligação'], ['hero_cta2_label', 'Botão 2 — texto'], ['hero_cta2_url', 'Botão 2 — ligação'],
     ['president_title', 'Mensagem — título'], ['president_quote', 'Mensagem do Presidente (citação)', 'textarea'], ['president_photo', 'Fotografia do Presidente', 'image'], ['president_signature', 'Assinatura (imagem)', 'image'], ['president_signed', 'Assinado por'],
-    ['why_title', '"Porquê" — título'], ['why_subtitle', '"Porquê" — subtítulo'], ['why_text', '"Porquê" — texto', 'textarea'],
+    ['why_title', '"Porquê" — título'], ['why_subtitle', '"Porquê" — subtítulo'], ['why_text', '"Porquê" — texto', 'textarea'], ['why_image', '"Porquê" — imagem', 'image'],
+    ['feat1_title', 'Bloco 1 — título'], ['feat1_text', 'Bloco 1 — texto', 'textarea'], ['feat1_label', 'Bloco 1 — botão'], ['feat1_url', 'Bloco 1 — ligação'], ['feat1_image', 'Bloco 1 — imagem', 'image'],
+    ['feat2_title', 'Bloco 2 — título'], ['feat2_text', 'Bloco 2 — texto', 'textarea'], ['feat2_label', 'Bloco 2 — botão'], ['feat2_url', 'Bloco 2 — ligação'], ['feat2_image', 'Bloco 2 — imagem', 'image'],
     ['stat1_value', 'Número 1'], ['stat1_label', 'Número 1 — legenda'], ['stat2_value', 'Número 2'], ['stat2_label', 'Número 2 — legenda'], ['stat3_value', 'Número 3'], ['stat3_label', 'Número 3 — legenda'],
-    ['cta_title', 'Chamada para sócios — título'], ['cta_text', 'Chamada para sócios — texto', 'textarea'],
+    ['cta_title', 'Chamada para sócios — título'], ['cta_text', 'Chamada para sócios — texto', 'textarea'], ['cta_image', 'Chamada para sócios — imagem de fundo', 'image'],
+    ['page_head_image', 'Imagem do topo das páginas interiores', 'image'],
   ]],
   ['Rodapé e SEO', [
-    ['footer_about', 'Texto do rodapé', 'textarea'], ['seo_description', 'Descrição do site para o Google', 'textarea'],
+    ['footer_about', 'Texto do rodapé', 'textarea'], ['funding_image', 'Logótipos de financiamento (rodapé)', 'image'], ['complaints_url', 'Livro de Reclamações (ligação)'], ['seo_description', 'Descrição do site para o Google', 'textarea'],
     ['cookie_text', 'Aviso de cookies', 'textarea'], ['analytics_code', 'Código de estatísticas (ex.: Google Analytics)', 'code'],
   ]],
   ['Notificações', [['notify_email', 'Email que recebe os pedidos dos formulários']]],
@@ -229,10 +233,12 @@ router.post('/importar-imagens', adminOnly, async (req, res) => {
   }
   for (const row of q.all('SELECT id, attachments FROM posts')) {
     const list = H.parseJSON(row.attachments, []);
-    for (const it of list) if (it.url && it.url.includes('ceodigital')) it.url = await localize(it.url);
+    for (const it of list) if (it.url && /ceodigital|iclient\.app/.test(it.url)) it.url = await localize(it.url);
     q.run('UPDATE posts SET attachments=? WHERE id=?', JSON.stringify(list), row.id);
   }
-  for (const key of ['logo', 'hero_image', 'president_photo', 'president_signature']) { const v = getSettings()[key]; if (v) setSetting(key, await localize(v)); }
+  for (const [key, v] of Object.entries(getSettings())) {
+    if (/^https?:\/\//.test(v || '') && /\.(jpe?g|png|gif|webp|svg)$/i.test(new URL(v).pathname)) setSetting(key, await localize(v));
+  }
   H.log(req, 'importou', 'imagens', null, `${ok} importadas, ${fail} falharam`);
   flash(req, fail ? 'erro' : 'ok', `${ok} ficheiro(s) copiados para o servidor${fail ? `, ${fail} falharam` : ''}.`);
   res.redirect('/admin');

@@ -225,15 +225,61 @@ function seed() {
   return true;
 }
 
+// Imagens do site new.aprocavip.iclient.app (copiadas para o servidor pelo botão do painel)
+const IC = 'https://new.aprocavip.iclient.app/platform-images/cms/';
+const IMG = {
+  heroOlive: IC + 'inicio/imagem-4/8b688be7-a10b-477c-9650-317e0eb9f7af.jpg?p=medium&w=1894&h=1084&fm=jpg&fill=transparent&s=87a8cb177ad774889006f6e441f6a6b7',
+  heroWine: IC + 'inicio/imagem-2-2/8cb083f2-7ba3-4fca-ab82-c2ad339f7a85.jpg?p=medium&w=1894&h=1084&fm=jpg&fill=transparent&s=4cb8a265c859ae6aacaa9cf833b7581d',
+  heroGrove: IC + 'inicio/imagem-3-1/c9c8ab1b-85bb-4fff-b397-91883f5e43cb.jpg?p=medium&w=1894&h=1084&fm=jpg&fill=transparent&s=83b1a8bb16db80e41d94f444eb676841',
+  grapes: IC + 'inicio/imagem-1-1/34b1edd8-ab0a-4710-9d66-52e41c9d1e64.jpg?p=medium&w=950&h=490&fm=jpg&fill=transparent&s=1f2bb8c5c2a3386412bbd1ca2708be88',
+  oilBottle: IC + 'inicio/imagem-2-1/9ccc9e75-dbbc-4a7b-a767-1300cae6a82a.jpg?p=medium&w=950&h=490&fm=jpg&fill=transparent&s=23327aca1caeb61d15a06b76bcebc6d4',
+  oilJar: IC + 'inicio/imagem-5/00891d76-79b9-4df9-b5a6-00479e4d8c57.jpg?p=medium&w=300&h=245&fm=jpg&fill=transparent&s=81a4d0b63b0388021511f909a96aeed5',
+  logo: IC + 'header/logotipo/a7d898e9-1a3f-4cf5-a6bb-c6a0426acaf9.png?p=medium&w=235&h=80&fm=png&fill=transparent&s=2be0000bc9f1f570dd1de55da268a359',
+  logoWhite: IC + 'footer/logotipo-1/3fab7524-88cc-415e-ac8a-c168c8e772a1.png?p=medium&w=133&h=45&fm=png&fill=transparent&s=2e1ab980a315f67f19b8757fd385459f',
+  funding: IC + 'footer/apoios/af8fb739-c794-44c8-836f-3a9890c2c37b.jpg?p=medium&w=600&h=70&fm=png&fill=transparent&s=1faf7d8e9a447b84cac41eec15f83a1c',
+};
+
 // Ajustes a bases de dados criadas por versões anteriores
 function migrate() {
   const { getSettings } = require('./db');
+  migrateImages();
   const st = getSettings();
   const portrait = a('2e4c4584-30aa-4e76-9777-871b4b04f92c.jpg');
   if (st.president_photo === undefined) {
     setSetting('president_photo', st.hero_image === portrait ? portrait : '');
     if (st.hero_image === portrait) setSetting('hero_image', '');
   }
+}
+
+function migrateImages() {
+  const { getSettings } = require('./db');
+  const st = getSettings();
+  if (st._v2_images) return;
+  const def = (k, v) => { if (!st[k]) setSetting(k, v); };
+  if (!st.logo || st.logo.includes('ceodigital.ai/api/public/tenant-logo')) setSetting('logo', IMG.logo);
+  def('logo_light', IMG.logoWhite);
+  def('why_image', IMG.grapes);
+  def('page_head_image', IMG.heroOlive);
+  def('funding_image', IMG.funding);
+  def('cta_image', IMG.oilBottle);
+  def('feat1_title', 'Programa Dinamizar PME');
+  def('feat1_text', 'Tem uma PME e seria bem-vindo apoio para a empresa vencer? Veja como se candidatar.');
+  def('feat1_label', 'Saiba mais'); def('feat1_url', '/formulario/candidatura-portugal-2030'); def('feat1_image', IMG.grapes);
+  def('feat2_title', 'O que pode usufruir');
+  def('feat2_text', 'A APROCAVIP tem apostado em medidas pensadas e projetadas para a realidade empresarial dos seus associados.');
+  def('feat2_label', 'Conheça todas as vantagens'); def('feat2_url', '/#vantagens'); def('feat2_image', IMG.oilJar);
+  def('facebook', 'https://www.facebook.com/aprocavip');
+  def('instagram', 'https://www.instagram.com/aprocavip/');
+  def('youtube', 'https://www.youtube.com/channel/UCCC03jvNCGDzDu7I--VWE6Q');
+  def('complaints_url', 'https://www.livroreclamacoes.pt/Inicio/');
+  if (!q.get("SELECT id FROM slides WHERE place='topo'")) {
+    [['Vinho', IMG.heroWine], ['Olival', IMG.heroGrove], ['Oliveira', IMG.heroOlive]].forEach(([t, img], i) =>
+      q.run("INSERT INTO slides(title,image,place,position,active) VALUES(?,?,'topo',?,1)", t, img, i));
+  }
+  if (!q.get("SELECT id FROM menu_items WHERE url LIKE '%livroreclamacoes%'")) {
+    q.run("INSERT INTO menu_items(label,url,location,position,new_tab) VALUES('Livro de Reclamações','https://www.livroreclamacoes.pt/Inicio/','rodape',9,1)");
+  }
+  setSetting('_v2_images', '1');
 }
 
 module.exports = { seed, migrate };
