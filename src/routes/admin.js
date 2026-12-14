@@ -83,8 +83,8 @@ router.get('/', (req, res) => {
 // ---------- Definições ----------
 const SETTINGS = [
   ['Identidade', [
-    ['site_name', 'Nome curto'], ['site_full_name', 'Nome completo'], ['tagline', 'Frase de apresentação'],
-    ['logo', 'Logótipo', 'image'], ['logo_light', 'Logótipo para fundo escuro (opcional)', 'image'], ['favicon', 'Ícone do separador (favicon)', 'image'],
+    ['site_name', 'Nome curto'], ['topbar_text', 'Faixa no topo do site (primeira linha)'], ['site_full_name', 'Nome completo'], ['tagline', 'Frase de apresentação'],
+    ['logo', 'Logótipo', 'image'], ['header_show_name', 'Mostrar o nome ao lado do logótipo (1 = sim, 0 = não)'], ['header_subtitle', 'Texto por baixo do nome no topo', 'textarea'], ['logo_light', 'Logótipo para fundo escuro (opcional)', 'image'], ['favicon', 'Ícone do separador (favicon)', 'image'],
   ]],
   ['Contactos', [
     ['phone', 'Telefone'], ['phone_note', 'Nota do telefone'], ['email', 'Email geral'], ['address', 'Morada', 'textarea'],
@@ -92,7 +92,6 @@ const SETTINGS = [
     ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['youtube', 'YouTube'],
   ]],
   ['Página inicial', [
-    ['topbar_text', 'Faixa no topo do site'],
     ['hero_kicker', 'Destaque — pré-título'], ['hero_title', 'Destaque — título'], ['hero_text', 'Destaque — texto', 'textarea'], ['hero_image', 'Destaque — imagem (opcional; sem imagem mostra os números)', 'image'],
     ['hero_cta_label', 'Botão 1 — texto'], ['hero_cta_url', 'Botão 1 — ligação'], ['hero_cta2_label', 'Botão 2 — texto'], ['hero_cta2_url', 'Botão 2 — ligação'],
     ['president_title', 'Mensagem — título'], ['president_quote', 'Mensagem do Presidente (citação)', 'textarea'], ['president_photo', 'Fotografia do Presidente', 'image'], ['president_signature', 'Assinatura (imagem)', 'image'], ['president_signed', 'Assinado por'],

@@ -15,7 +15,8 @@
 <header class="site-header" id="topo">
   <div class="wrap header-in">
     <a class="brand" href="/" aria-label="<%= s.site_name %> – página inicial">
-      <% if (s.logo) { %><img src="<%= s.logo %>" alt="<%= s.site_name %>" height="56"><% } else { %><strong><%= s.site_name %></strong><% } %>
+      <% if (s.logo) { %><img src="<%= s.logo %>" alt="<%= s.header_show_name === '0' ? s.site_name : '' %>" height="56"><% } %>
+      <% if (!s.logo || s.header_show_name !== '0') { %><span class="brand-text"><strong><%= s.site_name %></strong><% if (s.header_subtitle) { %><small><%- H.nl2br(s.header_subtitle) %></small><% } %></span><% } %>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
     <nav id="nav" class="nav" aria-label="Menu principal">

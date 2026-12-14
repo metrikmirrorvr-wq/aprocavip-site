@@ -245,6 +245,7 @@ function migrate() {
   migrateImages();
   migrateV3();
   migrateV4();
+  migrateV5();
   const st = getSettings();
   const portrait = a('2e4c4584-30aa-4e76-9777-871b4b04f92c.jpg');
   if (st.president_photo === undefined) {
@@ -297,6 +298,14 @@ function migrateV4() {
   setSetting('address', 'Praceta Nossa Senhora da Conceição\n5000-436 Vila Real');
   setSetting('map_embed', 'https://www.google.com/maps?q=Praceta+Nossa+Senhora+da+Concei%C3%A7%C3%A3o+5000-436+Vila+Real&output=embed');
   setSetting('_v4', '1');
+}
+function migrateV5() {
+  const { getSettings } = require('./db');
+  const st = getSettings();
+  if (st._v5) return;
+  if (st.header_show_name === undefined) setSetting('header_show_name', '1');
+  if (st.header_subtitle === undefined) setSetting('header_subtitle', 'Associação de Produtores e\nComerciantes de Vinho e Azeite');
+  setSetting('_v5', '1');
 }
 
 module.exports = { seed, migrate };
